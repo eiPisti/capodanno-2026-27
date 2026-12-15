@@ -1,530 +1,442 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capodanno 2026/27 — Varsavia, Cracovia, Berlino o Budapest?</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>Capodanno 2026/27 · Budapest o Cracovia · 30/12 → 3/1</title>
+<meta name="description" content="Cinque persone, quattro notti, una sola combinazione di date: voli, alloggi e costi reali per decidere tra Budapest e Cracovia.">
+<meta property="og:title" content="Capodanno 2026/27 · Budapest o Cracovia">
+<meta property="og:description" content="Voli, dieci alloggi per città, indici di costo e tour: chi vince sulle date 30/12 → 3/1.">
+<meta property="og:image" content="https://eipisti.github.io/capodanno-2026-27/img/bud-parliament.jpg">
+<meta property="og:type" content="website">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#0d1526;--muted:#64748b;--accent:#2563eb;--accent2:#0ea5e9;--gold:#f59e0b;--line:#e4e9f3;--green:#16a34a;--red:#dc2626}
+:root{
+ --ink:#0d1220;--muted:#5f6b7f;--line:#e6eaf1;--bg:#f7f8fa;--card:#fff;
+ --bud:#1f6feb;--krk:#c2410c;--gold:#f0b429;--deep:#0b1224;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.hero{background:radial-gradient(1100px 420px at 15% 0%,#1e3a8a 0%,#0b1220 62%);color:#fff;padding:54px 0 40px}
-.hero .eyebrow{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#c7d2fe;margin-bottom:16px}
-.hero h1{font-size:44px;line-height:1.06;margin:0 0 12px;letter-spacing:-.025em}
-.hero h1 em{font-style:normal;color:#93c5fd}
-.hero p.sub{color:#c7d2fe;margin:0 0 26px;font-size:17px;max-width:760px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 16px}
-.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#a5b4fc}
-.kpi .v{font-size:25px;font-weight:800;margin-top:5px;letter-spacing:-.01em}
-.kpi .s{font-size:12.5px;color:#cbd5e1}
-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;overflow:auto;padding:9px 20px}
-nav a{padding:7px 13px;border-radius:999px;color:#334155;font-size:13.5px;white-space:nowrap;font-weight:500}
-nav a:hover{background:#eef2ff;color:var(--accent);text-decoration:none}
-section{padding:46px 0 10px}
-h2{font-size:29px;margin:0 0 6px;letter-spacing:-.02em}
-h3{letter-spacing:-.01em}
-p.lead{color:var(--muted);margin:0 0 22px;max-width:850px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px rgba(15,23,42,.045)}
-.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
-tr.best td{background:#eff6ff}
-.badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.badge.dir{background:#e0f2fe;color:#075985}
-.badge.stop{background:#fef3c7;color:#92400e}
-.badge.out{background:#fee2e2;color:#991b1b}
-.chips,.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
-.chip,.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:13.5px;color:#334155;font-family:inherit}
-.chip.active,.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.verdict{background:linear-gradient(160deg,#0d1526 0%,#132a5e 100%);color:#fff;border-radius:22px;padding:30px;position:relative;overflow:hidden}
-.verdict .tag{display:inline-block;background:#22c55e;color:#052e16;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
-.verdict h2{color:#fff;font-size:34px;margin:14px 0 4px}
-.verdict .big{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.verdict .big small{font-size:16px;font-weight:500;color:#c7d2fe;letter-spacing:0}
-.verdict p{color:#c7d2fe;margin:12px 0 0;font-size:15px;max-width:640px}
-.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.reason{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
-.reason .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#93c5fd;font-weight:700}
-.reason .t{font-size:14.5px;margin-top:4px;color:#e2e8f0}
-.risks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.risk{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);color:#fde68a;border-radius:10px;padding:7px 11px;font-size:12.5px}
-.alt{display:flex;flex-direction:column;gap:6px}
-.alt h4{margin:0;font-size:17px}
-.alt .price{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.alt .delta{font-size:12.5px;color:var(--muted)}
-.alt p{font-size:13.5px;color:#475569;margin:6px 0 0}
-.alt .when{font-size:12.5px;color:#0f766e;background:#f0fdfa;border-radius:8px;padding:7px 9px;margin-top:auto}
-.stk{display:flex;height:26px;border-radius:7px;overflow:hidden;background:#eef2f8;margin:6px 0 3px}
-.stk i{display:block;height:100%}
-.trow{margin-bottom:13px}
-.trow .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
-.trow .top .n{color:#334155}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:10px}
-.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
-.nye-row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
-.nye-row:last-child{border-bottom:0}
-.nye-row .nm{font-weight:700;font-size:15px}
-.nye-row .ds{color:var(--muted);font-size:13px;margin-top:2px}
-.nye-row .pr{text-align:right;white-space:nowrap}
-.nye-row .pr .v{font-weight:800;font-size:17px}
-.nye-total{display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 15px;margin-top:14px;font-size:14px}
-.nye-total b{font-size:20px}
-.tl{position:relative;padding-left:26px;margin-top:8px}
-.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#2563eb,#93c5fd)}
-.tl .day{position:relative;margin-bottom:18px}
-.tl .day:before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 1px #bfdbfe}
-.tl .d{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800}
-.tl .h{font-weight:700;font-size:15.5px}
-.tl .b{font-size:14px;color:#475569}
-.check{list-style:none;padding:0;margin:0}
-.check li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.check li:last-child{border-bottom:0}
-.check .box{width:16px;height:16px;border:2px solid #cbd5e1;border-radius:4px;flex:0 0 16px;margin-top:3px}
-.hotel{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hotel:last-child{border-bottom:0}
-.hotel .n{font-weight:600}
-.hotel .a{color:var(--muted);font-size:12px}
-.hotel .p{font-weight:800;white-space:nowrap;text-align:right}
-.hotel .p small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
-#map{height:470px;border-radius:16px;border:1px solid var(--line)}
-.zonelabel{background:rgba(255,255,255,.94);border:1px solid #fcd34d;border-radius:8px;padding:2px 6px;font-size:11px;font-weight:700;color:#92400e;box-shadow:none}
-.leaflet-tooltip.zonelabel:before{display:none}
-.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:14px 16px;font-size:13.5px}
-.urgent{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:13px 16px;font-size:14px;margin-top:18px}
-.urgent b{color:#7f1d1d}
-footer{padding:44px 0 64px;color:var(--muted);font-size:12.5px}
-.src p{margin:0 0 10px;font-size:13.5px;line-height:1.75}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.55) 0%,rgba(8,12,24,.15) 38%,rgba(8,12,24,.92) 100%)}
+.hero-in{position:relative;z-index:2;padding:56px 0 44px;width:100%}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);margin-bottom:18px}
+.hero h1{font-size:clamp(30px,6vw,58px);line-height:1.02;margin:0 0 14px;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.hero p.lead{margin:0;max-width:52ch;color:#dbe3f2;font-size:16.5px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px);min-width:150px}
+.pill b{display:block;font-size:23px;letter-spacing:-.02em}
+.pill span{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#c9d4e8}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 20px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;padding:7px 12px;border-radius:999px;color:var(--muted);white-space:nowrap}
+nav a:hover{background:#eef2f8;color:var(--ink)}
+
+section{padding:54px 0 6px}
+h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 6px}
+h2 .num{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch;font-size:15px}
+
+/* verdict */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.duel{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.dcard.win{border-color:#bfe0c8;box-shadow:0 10px 30px rgba(16,80,40,.08)}
+.dcard .flag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dcard h3{margin:6px 0 2px;font-size:20px;letter-spacing:-.02em}
+.dcard .big{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.dcard .big small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.dcard ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:#3c4657}
+.dcard li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line)}
+.dcard li span:last-child{font-variant-numeric:tabular-nums}
+.badge{position:absolute;top:16px;right:16px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:#e8f6ec;color:#12633a;border-radius:999px;padding:5px 10px;font-weight:600}
+
+/* flights */
+.flights{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.flights{grid-template-columns:1fr}}
+.flight{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.flight header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.flight header b{font-size:17px}
+.flight header .price{font-size:22px;font-weight:750;letter-spacing:-.02em}
+.flight header .price small{font-size:12px;color:var(--muted);font-weight:500}
+.frow{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.frow:last-child{border-bottom:none}
+.frow .when{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.frow .t{font-variant-numeric:tabular-nums}
+.frow .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef2f8;color:var(--muted);white-space:nowrap}
+
+/* index table */
+.idx{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.idx table{width:100%;border-collapse:collapse;font-size:14.5px}
+.idx th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.idx th.b{color:var(--bud)}.idx th.k{color:var(--krk)}
+.idx td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.idx tr:last-child td{border-bottom:none}
+.idx-label{font-weight:600;width:26%}
+.idx-cell{width:37%}
+.barrow{height:9px;background:#f0f3f8;border-radius:99px;overflow:hidden;margin-bottom:5px}
+.bar{display:block;height:100%;border-radius:99px}
+.bar.bud{background:linear-gradient(90deg,#6ea8f7,#1f6feb)}
+.bar.krk{background:linear-gradient(90deg,#f0a17a,#c2410c)}
+.bar.win{box-shadow:0 0 0 1px rgba(0,0,0,.05);opacity:1}
+.bar:not(.win){opacity:.55}
+.idx-val{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.strong{font-weight:700}
+.daytot{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:720px){.daytot{grid-template-columns:1fr 1fr}}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tot .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tot .v{font-size:27px;font-weight:750;letter-spacing:-.02em;margin-top:4px}
+.tot .n{font-size:12.5px;color:var(--muted)}
+
+/* stays */
+.cityblock{margin-top:30px}
+.cityhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cityhead h3{font-size:19px;margin:0;letter-spacing:-.01em}
+.dot{width:9px;height:9px;border-radius:99px}
+.dot.b{background:var(--bud)}.dot.k{background:var(--krk)}
+.stays{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.stay{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.stay-img{aspect-ratio:4/3;overflow:hidden;background:#eef2f8}
+.stay-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.stay:hover .stay-img img{transform:scale(1.05)}
+.stay-body{padding:13px 15px 15px}
+.stay-zone{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stay h4{margin:4px 0 6px;font-size:14.5px;line-height:1.3;letter-spacing:-.01em}
+.stay-meta{font-size:12px;color:var(--muted)}
+.stay-price{margin-top:10px;display:flex;align-items:baseline;gap:7px}
+.stay-price strong{font-size:20px;letter-spacing:-.02em}
+.stay-price span{font-size:11.5px;color:var(--muted)}
+.stay-price em{margin-left:auto;font-size:11.5px;color:var(--muted);font-style:normal}
+table.list{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.8px;margin-top:14px}
+table.list th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:#fafbfd;font-weight:600}
+table.list td{padding:10px 14px;border-bottom:1px solid var(--line)}
+table.list tr:last-child td{border-bottom:none}
+table.list a:hover{text-decoration:underline}
 .muted{color:var(--muted)}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3,.reasons{grid-template-columns:1fr}.hero h1{font-size:33px}.verdict .big{font-size:40px}}
+
+/* tours */
+.tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tour{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.tour:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(13,18,32,.07)}
+.tour .src{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tour h4{margin:0;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.tour p{margin:0;font-size:13.5px;color:#4a5666}
+.tour .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--bud)}
+.tour.k .go{color:var(--krk)}
+
+/* zones */
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.zones{grid-template-columns:1fr}}
+.zone-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.zone-card h3{margin:0 0 12px;font-size:17px}
+.zone-card dl{margin:0}
+.zone-card dt{font-weight:650;font-size:14px;margin-top:10px}
+.zone-card dd{margin:2px 0 0;font-size:13.5px;color:#4a5666}
+
+footer{margin-top:60px;padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer a{text-decoration:underline}
+.credit{font-size:11.5px;color:#8b96a8;margin-top:14px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<span class="eyebrow">5 persone · 29/12 → 03/01 · da Malpensa</span>
-<h1>Capodanno 2026/27<br><em>Varsavia</em>, Cracovia, Berlino o Budapest?</h1>
-<p class="sub">Quattro città, gli stessi cinque giorni, gli stessi cinque amici. Voli e hotel cercati davvero per 5 persone, cenoni e locali del 31 con i prezzi pubblicati, tutto sommato a testa. Prezzi rilevati il 15 dicembre 2026.</p>
-<div class="kpis" id="kpis"></div>
-</div></header>
+
+<div class="hero">
+ <img class="bg" src="img/bud-parliament.jpg" alt="Il Parlamento di Budapest sul Danubio">
+ <div class="hero-in"><div class="wrap">
+  <span class="eyebrow">Capodanno 2026 / 27 · 5 persone · Malpensa</span>
+  <h1>Budapest o Cracovia, 30 dicembre → 3 gennaio</h1>
+  <p class="lead">Quattro notti, una sola combinazione di date, cinque persone. Voli e alloggi verificati il 15 dicembre: qui c'è solo quello che serve per decidere.</p>
+  <div class="hero-stats">
+   <div class="pill"><span>Budapest, a testa</span><b>701 €</b></div>
+   <div class="pill"><span>Cracovia, a testa</span><b>815 €</b></div>
+   <div class="pill"><span>Differenza</span><b>114 €</b></div>
+  </div>
+ </div></div>
+</div>
+
 <nav><div class="wrap">
-<a href="#verdetto">Il verdetto</a>
-<a href="#totali">Totali</a>
-<a href="#capodanno">La sera del 31</a>
-<a href="#piano">Piano pronto</a>
-<a href="#voli">Voli</a>
-<a href="#costi">Vita in città</a>
-<a href="#giornata">Giornata tipo</a>
-<a href="#hotel">Hotel e mappa</a>
-<a href="#fonti">Fonti</a>
+ <a href="#verdetto">Verdetto</a>
+ <a href="#voli">Voli</a>
+ <a href="#costi">Costi giornalieri</a>
+ <a href="#alloggi">Alloggi</a>
+ <a href="#tour">Cosa fare</a>
+ <a href="#zone">Zone</a>
 </div></nav>
-<main class="wrap">
+
+<div class="wrap">
 
 <section id="verdetto">
-<h2>Il verdetto</h2>
-<p class="lead">Il 31 non è una piazza: è una cena senza cerimonie e poi un locale vero, fino alle sei. Con questo criterio Berlino vince, e non di poco.</p>
-<div class="verdict">
-<span class="tag">La nostra scelta</span>
-<h2>Berlino</h2>
-<div class="big">767 € <small>a testa, tutto compreso</small></div>
-<p>Non è la più economica: è la terza, e ha i costi giornalieri più alti delle quattro (circa 73 € al giorno contro 49, drink compresi). Vince perché volo e hotel costano poco in queste date e la sera del 31 si cena con 30-50 € e si entra in club con 28-44 €, senza cenone obbligato.</p>
-<div class="reasons">
-<div class="reason"><div class="k">Il 31 dicembre</div><div class="t">Cena in Mitte a 30-50 €, poi <b>Kulturbrauerei</b> (44 €, otto club con un biglietto) o <b>Spindler &amp; Klatt</b> (38 €, due piani sulla Sprea). Tresor 38 €, Wilde Renate 22-35 €.</div></div>
-<div class="reason"><div class="k">Volo</div><div class="t">Wizz diretto Malpensa 16:35 → 18:20 il 29/12, ritorno 18:55 → 20:40 il 3/1: 224 €/p, senza scali e senza sveglie all'alba.</div></div>
-<div class="reason"><div class="k">Hotel</div><div class="t">MEININGER Hauptbahnhof: 110 €/p per 5 notti, 7,6/10 su 14.000 recensioni, a due passi dalla stazione e dalla U-Bahn.</div></div>
-<div class="reason"><div class="k">Il giorno dopo</div><div class="t">Il 1° gennaio a Berlino i club non chiudono: chi regge può continuare. E i musei dell'Isola sono aperti il 2.</div></div>
-</div>
-<div class="risks">
-<span class="risk">Città cara giorno per giorno: 55 €/giorno contro i 40 di Varsavia</span>
-<span class="risk">Distanze lunghe: scegliete l'hotel vicino alla U-Bahn</span>
-<span class="risk">Il 31 a Mitte è caotico, ma voi siete in club</span>
-</div>
-</div>
-
-<div class="grid3" style="margin-top:18px" id="alts"></div>
-
-<div class="card" style="margin-top:18px">
-<h3 style="margin-top:0">Se per voi conta di più…</h3>
-<table>
-<tr><th>Cosa conta</th><th>Città</th><th>Perché</th></tr>
-<tr class="best"><td>La serata, non la piazza</td><td><b>Berlino</b></td><td>Otto club con un biglietto, cena sotto i 50 €, si balla fino a mattina.</td></tr>
-<tr><td>Spendere meno</td><td><b>Varsavia</b></td><td>674 €/p: 93 in meno, con Bottegas 47 € + Enklawa 41 €.</td></tr>
-<tr><td>Una città da camminare</td><td><b>Cracovia</b></td><td>762 €/p, Rynek e Kazimierz a piedi, club 16-46 €.</td></tr>
-<tr><td>Ruin bar e Danubio</td><td><b>Budapest</b></td><td>952 €/p: locali 25-65 €, ma il cenone costa 97-250 €.</td></tr>
-</table>
-</div>
-</section>
-
-<section id="piano">
-<h2>Piano pronto: Berlino, 29/12 → 03/01</h2>
-<p class="lead">Voli diretti, hotel alla Hauptbahnhof, cena senza menù obbligato e biglietti dei club da prendere in prevendita. Ognuno prenota il proprio volo e la propria parte di camera.</p>
-<div class="grid2">
-<div class="card">
-<div class="tl">
-<div class="day"><div class="d">Mar 29/12</div><div class="h">Malpensa → Berlino</div><div class="b">Wizz 16:35 → 18:20, 224 €/p. Check-in MEININGER Hauptbahnhof. Cena veloce a Moabit.</div></div>
-<div class="day"><div class="d">Mer 30/12</div><div class="h">Kreuzberg e Neukölln</div><div class="b">East Side Gallery, Tempelhof, aperitivo a Neukölln. Serata soft: Ritter Butzke il 30 apre a 22,50 €.</div></div>
-<div class="day"><div class="d">Gio 31/12</div><div class="h">Cena e club</div><div class="b">19:00 cena in Mitte (30-50 €), 21:30 Kulturbrauerei (44 €) o Spindler &amp; Klatt (38 €). Si esce alle sei.</div></div>
-<div class="day"><div class="d">Ven 01/01</div><div class="h">Recupero</div><div class="b">Brunch tardo, Tiergarten a piedi, sera tranquilla. Chi regge continua al club.</div></div>
-<div class="day"><div class="d">Sab 02/01</div><div class="h">Musei</div><div class="b">Isola dei Musei o Hamburger Bahnhof, cena a Prenzlauer Berg 20 €.</div></div>
-<div class="day"><div class="d">Dom 03/01</div><div class="h">Rientro</div><div class="b">Volo 18:55 → 20:40 a Malpensa: l'ultima giornata è piena.</div></div>
-</div>
-</div>
-<div>
-<div class="card">
-<h3 style="margin-top:0">Da bloccare entro il 18 dicembre</h3>
-<ul class="check">
-<li><span class="box"></span><span><b>5 voli Wizz</b> 29/12 → 03/01 · 224 €/p · bagaglio a parte (25 €)</span></li>
-<li><span class="box"></span><span><b>MEININGER Hauptbahnhof</b> · 551 € in totale per 5 notti · 110 €/p</span></li>
-<li><span class="box"></span><span><b>Kulturbrauerei</b> · 44 €/p, otto club con un biglietto solo</span></li>
-<li><span class="box"></span><span><b>Spindler &amp; Klatt</b> · 38 €/p, si può comprare anche alla porta</span></li>
-<li><span class="box"></span><span><b>Cena del 31</b> · prenotate a metà dicembre, molti locali in Mitte chiudono le prenotazioni</span></li>
-</ul>
-</div>
-<div class="urgent"><b>14 giorni al via.</b> I voli su Berlino sono passati da 169 a 224 € nell'ultima settimana e i club con prevendita chiudono prima di Natale. Se la scelta è Berlino, va presa questa settimana.</div>
-<div class="note" style="margin-top:14px">Varsavia resta l'alternativa da 93 € in meno a testa: Bottegas (47 €) più Enklawa (41 €), stessa formula, città più piccola e più fredda.</div>
-</div>
-</div>
-</section>
-
-<section id="totali">
-<h2>Quanto costa, in media</h2>
-<p class="lead">Totale per persona su 5 notti: volo, alloggio, vita quotidiana, trasporti, bagaglio e la sera del 31 nella formula che avete scelto (cena 40-70 € + locale 20-45 €). Sotto, dove finiscono i soldi in ogni città.</p>
-<div class="grid2">
-<div class="card">
-<h3 style="margin-top:0">Da cosa è composto il totale</h3>
-<div id="totals-stack"></div>
-<div class="legend">
-<span><i style="background:#2563eb"></i>Volo</span>
-<span><i style="background:#0ea5e9"></i>Alloggio</span>
-<span><i style="background:#f59e0b"></i>Vita quotidiana</span>
-<span><i style="background:#a855f7"></i>31 dicembre</span>
-<span><i style="background:#16a34a"></i>Trasporti</span>
-<span><i style="background:#94a3b8"></i>Bagaglio</span>
-</div>
-<p class="lead" style="margin:16px 0 0;font-size:12.5px">Vita quotidiana: 5 giorni a budget giornaliero. Il 31 dicembre è cena più locale, non la cifra del cenone più caro.</p>
-</div>
-<div class="card" id="totals-table"></div>
-</div>
-<div class="grid2" style="margin-top:18px">
-<div class="card"><h3 style="margin-top:0">Le voci, una per una</h3><div id="avg-table"></div></div>
-<div class="card"><h3 style="margin-top:0">Indice del costo giornaliero</h3><p class="lead" style="margin-bottom:0;font-size:13px">Cibo, drink e spostamenti, hotel escluso. Indice 100 = la città più cara del gruppo.</p><div id="avg-bars"></div></div>
-</div>
-</section>
-
-<section id="capodanno">
-<h2>La sera del 31, città per città</h2>
-<p class="lead">Quello che serve davvero: un posto dove cenare bene senza ipotecare il viaggio, e un locale dove finire la notte. Prezzi pubblicati dai locali per il 31/12/2026, per persona.</p>
-<div class="tabs" id="nye-tabs"></div>
-<div class="card" id="nye-panel"></div>
-<div class="note" style="margin-top:14px">Il numero che conta: a Berlino si cena con 30-50 € e si entra in club con 28-44 €, senza menù obbligato. A Budapest il cenone parte da 97 € e arriva a 250 €: è la voce che da sola ribalta la classifica.</div>
+ <h2><span class="num">01 · Il verdetto</span>Vince Budapest, e non di poco</h2>
+ <p class="sub">Totale a testa: volo, quattro notti in appartamento e quattro giornate di vita (caffè, pranzo, cena, due birre, trasporti).</p>
+ <div class="duel">
+  <div class="dcard win">
+   <span class="badge">Consigliata</span>
+   <div class="flag">Budapest</div>
+   <h3>701 € a testa</h3>
+   <div class="big">701 €<small> /persona</small></div>
+   <ul>
+    <li><span>Volo Wizz diretto</span><span>190 €</span></li>
+    <li><span>Appartamento (Little Americas, 4 notti)</span><span>343 €</span></li>
+    <li><span>Vita, 4 giorni</span><span>168 €</span></li>
+    <li><span>Cocktail</span><span>6,50–10,40 €</span></li>
+    <li><span>Pass trasporti 72h</span><span>14,40 €</span></li>
+   </ul>
+  </div>
+  <div class="dcard">
+   <div class="flag">Cracovia</div>
+   <h3>815 € a testa</h3>
+   <div class="big">815 €<small> /persona</small></div>
+   <ul>
+    <li><span>Volo ITA, uno scalo</span><span>507 €</span></li>
+    <li><span>Appartamento (loft Kazimierz)</span><span>164 €</span></li>
+    <li><span>Vita, 4 giorni</span><span>144 €</span></li>
+    <li><span>Cocktail</span><span>7–12 €</span></li>
+    <li><span>Pass trasporti 72h</span><span>11,50–12,50 €</span></li>
+   </ul>
+  </div>
+ </div>
+ <p class="sub" style="margin-top:16px">L'alloggio polacco costa la metà e il mangiare un quinto in meno, ma il volo pesa 317 € in più: nessun appartamento recupera quella differenza. Cracovia tornerebbe davanti solo con un volo sotto i 250 € a testa.</p>
 </section>
 
 <section id="voli">
-<h2>Voli da Malpensa</h2>
-<p class="lead">Scegli le date: la tabella mostra le alternative reali per 5 passeggeri, dirette o con scalo, e la più conveniente è evidenziata. Prezzi per persona, andata e ritorno.</p>
-<div class="chips" id="date-chips"></div>
-<div class="grid2" id="flight-cards"></div>
-<div class="note" style="margin-top:16px">Le tariffe Wizz base includono solo lo zaino 20×30×40 cm: per 3 trolley da 10 kg (uno a coppia più uno) contate 30-50 € a testa andata e ritorno. Su Varsavia la tariffa Lufthansa da 201 € include già 23 kg, ed è per questo che il bagaglio lì costa zero.</div>
+ <h2><span class="num">02 · Voli</span>30/12 → 3/1, cinque passeggeri</h2>
+ <p class="sub">Tariffe base, bagaglio a mano escluso su Wizz: c'è solo lo zaino 20×30×40, il trolley si aggiunge (30–50 € a testa andata e ritorno).</p>
+ <div class="flights">
+  <div class="flight">
+   <header><b>Budapest</b><span class="price">190 €<small> a testa</small></span></header>
+   <div class="frow"><span class="when">Andata</span><span class="t">30/12 · 06:10 → 07:50</span><span class="tag">diretto</span></div>
+   <div class="frow"><span class="when">Ritorno</span><span class="t">03/01 · 08:25 → 10:10</span><span class="tag">diretto</span></div>
+   <div class="frow"><span class="when">In 5</span><span class="t">949,90 € · Wizz Air</span><span class="tag">Basic</span></div>
+   <div class="frow"><span class="when">Alt.</span><span class="t">30/12 · 16:00 → 17:35 a 200 €</span><span class="tag">diretto</span></div>
+  </div>
+  <div class="flight">
+   <header><b>Cracovia</b><span class="price">507 €<small> a testa</small></span></header>
+   <div class="frow"><span class="when">Andata</span><span class="t">30/12 · 06:05 → 12:50</span><span class="tag">1 scalo</span></div>
+   <div class="frow"><span class="when">Ritorno</span><span class="t">03/01 · 13:30 → 20:50</span><span class="tag">1 scalo</span></div>
+   <div class="frow"><span class="when">In 5</span><span class="t">2.535,83 € · ITA, bagaglio incluso</span><span class="tag">Comfort</span></div>
+   <div class="frow"><span class="when">Alt.</span><span class="t">LOT via Varsavia, 10:25 → 14:20 · 522 €</span><span class="tag">1 scalo</span></div>
+  </div>
+ </div>
+ <p class="sub" style="margin-top:14px">Su Budapest il ritorno all'alba significa essere in aeroporto alle 6:30. Su Cracovia non esiste un rientro mattutino: si parte nel pomeriggio e la mattina del 3 si perde in viaggio.</p>
 </section>
 
 <section id="costi">
-<h2>Vita in città</h2>
-<p class="lead">Le voci che pesano in cinque giorni: mangiare, bere, muoversi. Il taxi a 5 km e la corsa dall'aeroporto sono medie di città, non tariffe di punta.</p>
-<div class="grid2">
-<div class="card" id="living-table"></div>
-<div class="card"><h3 style="margin-top:0">Budget giornaliero</h3><div id="living-bars"></div><p class="lead" style="margin-bottom:0;font-size:13px">Due pasti, caffè, un paio di drink e trasporti urbani. Non include la sera del 31.</p></div>
-</div>
+ <h2><span class="num">03 · Costi giornalieri</span>Dove una costa più dell'altra, voce per voce</h2>
+ <p class="sub">Prezzi 2026 per persona. Barra più corta = più economico. I trasporti sono le tariffe ufficiali BKK e ZTP, il resto listini locali di dicembre.</p>
+ <div class="idx">
+  <table>
+   <thead><tr><th>Voce</th><th class="b">Budapest</th><th class="k">Cracovia</th></tr></thead>
+   <tbody><tr>
+   <td class="idx-label">Caffè</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud win" style="width:20%"></span></div><span class="idx-val">3,00–4,25 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk" style="width:21%"></span></div><span class="idx-val">3,00–4,50 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Pranzo</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:51%"></span></div><span class="idx-val">7,25–11 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:39%"></span></div><span class="idx-val">6–8 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Cena</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:97%"></span></div><span class="idx-val">15–20 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:81%"></span></div><span class="idx-val">10–19 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Birra 0,5</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:24%"></span></div><span class="idx-val">3,25–5,50 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:22%"></span></div><span class="idx-val">3–5 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Cocktail</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud win" style="width:47%"></span></div><span class="idx-val">6,50–10,40 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk" style="width:53%"></span></div><span class="idx-val">7–12 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Pass 72h</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:80%"></span></div><span class="idx-val">14,40 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:67%"></span></div><span class="idx-val">11,50–12,50 €</span></td>
+  </tr><tr>
+   <td class="idx-label">Aeroporto</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:35%"></span></div><span class="idx-val">6,25 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:26%"></span></div><span class="idx-val">4,60 €</span></td>
+  </tr></tbody>
+  </table>
+ </div>
+ <div class="daytot">
+  <div class="tot"><div class="k">Budapest · giornata</div><div class="v">42 €</div><div class="n">caffè, pranzo, cena, due birre, trasporti</div></div>
+  <div class="tot"><div class="k">Budapest · con serata</div><div class="v">59 €</div><div class="n">due cocktail in più</div></div>
+  <div class="tot"><div class="k">Cracovia · giornata</div><div class="v">36 €</div><div class="n">stesse voci, menù da bar mleczny</div></div>
+  <div class="tot"><div class="k">Cracovia · con serata</div><div class="v">55 €</div><div class="n">due cocktail in più</div></div>
+ </div>
+ <p class="sub" style="margin-top:14px">Il dettaglio che sorprende: i cocktail in Polonia costano <em>più</em> che a Budapest, quindi la sera il divario si chiude quasi del tutto. Il risparmio polacco sta nel mangiare, non nel bere.</p>
 </section>
 
-<section id="giornata">
-<h2>La giornata tipo: si mangia fuori e si beve</h2>
-<p class="lead">Pranzo e cena fuori ogni giorno, più la serata. Muovi i due cursori: il conto si aggiorna. I prezzi dei drink sono quelli dei locali: cocktail 12 € a Berlino, 9 € a Varsavia, 7 € a Cracovia e Budapest.</p>
-<div class="card">
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px">
-<label style="font-size:13.5px;font-weight:600">Drink a serata: <span id="dv">3</span>
-<input id="drinks" type="range" min="0" max="8" step="1" value="3" style="display:block;width:220px">
-</label>
-<label style="font-size:13.5px;font-weight:600">Sere: <span id="nv">5</span>
-<input id="nights" type="range" min="1" max="5" step="1" value="5" style="display:block;width:220px">
-</label>
+<section id="alloggi">
+ <h2><span class="num">04 · Alloggi</span>Dieci posti per città, quattro notti, cinque ospiti</h2>
+ <p class="sub">Booking e Airbnb, una sola unità per tutto il gruppo, 30/12 → 3/1. Prezzo a testa calcolato sul totale diviso cinque.</p>
+
+ <div class="cityblock">
+  <div class="cityhead"><span class="dot b"></span><h3>Budapest</h3><span class="muted">da 343 € a testa</span></div>
+  <div class="stays">
+
+<div class="stay">
+  <div class="stay-img"><img src="img/bud-orange.jpg" alt="OrangeHomes" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">VIII · Blaha</div>
+    <h4><a href="https://it.airbnb.com/rooms/1137474179756538338" target="_blank" rel="noopener">OrangeHomes</a></h4>
+    <div class="stay-meta">Airbnb · 7 recensioni</div>
+    <div class="stay-price"><strong>416 €</strong><span>a testa</span><em>2081 € in 5</em></div>
+  </div>
 </div>
-<div id="day-table"></div>
+<div class="stay">
+  <div class="stay-img"><img src="img/bud-lux.jpg" alt="Nuovissimo Luxury Flat 2BR 2BA" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">V · Kálvin</div>
+    <h4><a href="https://it.airbnb.com/rooms/5560671" target="_blank" rel="noopener">Nuovissimo Luxury Flat 2BR 2BA</a></h4>
+    <div class="stay-meta">Airbnb · 445 recensioni</div>
+    <div class="stay-price"><strong>436 €</strong><span>a testa</span><em>2180 € in 5</em></div>
+  </div>
 </div>
-<div class="note" style="margin-top:14px">Il conto che ne esce: con questo stile Varsavia resta la più economica, Berlino seconda a 136 € in più, Cracovia terza. Budapest è ultima: i drink sono gli stessi di Varsavia ma cena e cenone costano il doppio.</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/bud-king.jpg" alt="King size · garage · ascensore" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">VII · Sinagoga</div>
+    <h4><a href="https://it.airbnb.com/rooms/1396508870152447324" target="_blank" rel="noopener">King size · garage · ascensore</a></h4>
+    <div class="stay-meta">Airbnb · 103 recensioni</div>
+    <div class="stay-price"><strong>449 €</strong><span>a testa</span><em>2244 € in 5</em></div>
+  </div>
+</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/bud-bilocale.jpg" alt="Bilocale Opera e Basilica" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">VI · Oktogon</div>
+    <h4><a href="https://it.airbnb.com/rooms/892762268287946916" target="_blank" rel="noopener">Bilocale Opera e Basilica</a></h4>
+    <div class="stay-meta">Airbnb · 82 recensioni</div>
+    <div class="stay-price"><strong>456 €</strong><span>a testa</span><em>2278 € in 5</em></div>
+  </div>
+</div></div>
+  <table class="list">
+   <thead><tr><th>#</th><th>Posto</th><th>Zona</th><th>Voto</th><th class="num">Totale</th><th class="num">A testa</th></tr></thead>
+   <tbody><tr><td>1</td><td><a href="https://www.booking.com/hotel/hu/little-americas-new-york-central-little-americas-new-york-rooftop-terrace.it.html" target="_blank" rel="noopener">Little Americas New York Rooftop</a></td><td>VII · Gozsdu</td><td>8,5<span class="muted"> (178)</span></td><td class="num">1717 €</td><td class="num strong">343 €</td></tr><tr><td>2</td><td><a href="https://it.airbnb.com/rooms/1137474179756538338" target="_blank" rel="noopener">OrangeHomes</a></td><td>VIII · Blaha</td><td>4,71<span class="muted"> (7)</span></td><td class="num">2081 €</td><td class="num strong">416 €</td></tr><tr><td>3</td><td><a href="https://it.airbnb.com/rooms/5560671" target="_blank" rel="noopener">Nuovissimo Luxury Flat 2BR 2BA</a></td><td>V · Kálvin</td><td>4,93<span class="muted"> (445)</span></td><td class="num">2180 €</td><td class="num strong">436 €</td></tr><tr><td>4</td><td><a href="https://www.booking.com/hotel/hu/vaci-amp-danube-city-center-apartment.it.html" target="_blank" rel="noopener">Váci Street & Danube 2BR</a></td><td>V · Belváros</td><td>8,8<span class="muted"> (8)</span></td><td class="num">2179 €</td><td class="num strong">436 €</td></tr><tr><td>5</td><td><a href="https://it.airbnb.com/rooms/1396508870152447324" target="_blank" rel="noopener">King size · garage · ascensore</a></td><td>VII · Sinagoga</td><td>5,0<span class="muted"> (103)</span></td><td class="num">2244 €</td><td class="num strong">449 €</td></tr><tr><td>6</td><td><a href="https://it.airbnb.com/rooms/21229644" target="_blank" rel="noopener">Unicorn Apartamento</a></td><td>VII · Blaha</td><td>4,8<span class="muted"> (234)</span></td><td class="num">2273 €</td><td class="num strong">455 €</td></tr><tr><td>7</td><td><a href="https://it.airbnb.com/rooms/892762268287946916" target="_blank" rel="noopener">Bilocale Opera e Basilica</a></td><td>VI · Oktogon</td><td>4,87<span class="muted"> (82)</span></td><td class="num">2278 €</td><td class="num strong">456 €</td></tr><tr><td>8</td><td><a href="https://it.airbnb.com/rooms/1513178982664176841" target="_blank" rel="noopener">Opera e Basilica 2 camere</a></td><td>VII · Opera</td><td>4,76<span class="muted"> (37)</span></td><td class="num">2309 €</td><td class="num strong">462 €</td></tr><tr><td>9</td><td><a href="https://www.booking.com/hotel/hu/basilica-friends-apartment-budapest.it.html" target="_blank" rel="noopener">Anker Residence</a></td><td>VI · Basilica</td><td>9,0<span class="muted"> (2.081)</span></td><td class="num">2480 €</td><td class="num strong">496 €</td></tr><tr><td>10</td><td><a href="https://www.booking.com/hotel/hu/gozsdu-court.it.html" target="_blank" rel="noopener">Gozsdu Court</a></td><td>VII · Gozsdu</td><td>8,2<span class="muted"> (5.909)</span></td><td class="num">2778 €</td><td class="num strong">556 €</td></tr></tbody>
+  </table>
+ </div>
+
+ <div class="cityblock">
+  <div class="cityhead"><span class="dot k"></span><h3>Cracovia</h3><span class="muted">da 164 € a testa</span></div>
+  <div class="stays">
+<div class="stay">
+  <div class="stay-img"><img src="img/krk-loft.jpg" alt="Moderno loft Kazimierz" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Kazimierz</div>
+    <h4><a href="https://it.airbnb.com/rooms/1305673485798019870" target="_blank" rel="noopener">Moderno loft Kazimierz</a></h4>
+    <div class="stay-meta">Airbnb · 165 recensioni</div>
+    <div class="stay-price"><strong>164 €</strong><span>a testa</span><em>819 € in 5</em></div>
+  </div>
+</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/krk-sopp.jpg" alt="Soppalco Kazimierz" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Kazimierz</div>
+    <h4><a href="https://it.airbnb.com/rooms/610714732130345833" target="_blank" rel="noopener">Soppalco Kazimierz</a></h4>
+    <div class="stay-meta">Airbnb · 79 recensioni</div>
+    <div class="stay-price"><strong>187 €</strong><span>a testa</span><em>934 € in 5</em></div>
+  </div>
+</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/krk-22.jpg" alt="22/5A quartiere ebraico" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Kazimierz</div>
+    <h4><a href="https://it.airbnb.com/rooms/32483274" target="_blank" rel="noopener">22/5A quartiere ebraico</a></h4>
+    <div class="stay-meta">Airbnb · 362 recensioni</div>
+    <div class="stay-price"><strong>262 €</strong><span>a testa</span><em>1311 € in 5</em></div>
+  </div>
+</div></div>
+  <table class="list">
+   <thead><tr><th>#</th><th>Posto</th><th>Zona</th><th>Voto</th><th class="num">Totale</th><th class="num">A testa</th></tr></thead>
+   <tbody><tr><td>1</td><td><a href="https://it.airbnb.com/rooms/1305673485798019870" target="_blank" rel="noopener">Moderno loft Kazimierz</a></td><td>Kazimierz</td><td>4,69<span class="muted"> (165)</span></td><td class="num">819 €</td><td class="num strong">164 €</td></tr><tr><td>2</td><td><a href="https://it.airbnb.com/rooms/1825997258827228701" target="_blank" rel="noopener">CracWoW KR10</a></td><td>Kazimierz</td><td>—<span class="muted"> (—)</span></td><td class="num">896 €</td><td class="num strong">179 €</td></tr><tr><td>3</td><td><a href="https://it.airbnb.com/rooms/1781452494995589588" target="_blank" rel="noopener">Ampio loft 2 camere</a></td><td>Kazimierz</td><td>—<span class="muted"> (—)</span></td><td class="num">905 €</td><td class="num strong">181 €</td></tr><tr><td>4</td><td><a href="https://it.airbnb.com/rooms/610714732130345833" target="_blank" rel="noopener">Soppalco Kazimierz</a></td><td>Kazimierz</td><td>4,75<span class="muted"> (79)</span></td><td class="num">934 €</td><td class="num strong">187 €</td></tr><tr><td>5</td><td><a href="https://www.booking.com/hotel/pl/1-br-apartment-for-5-slawkowska-6.it.html" target="_blank" rel="noopener">Elysia Suite</a></td><td>Stare Miasto</td><td>9,4<span class="muted"> (5)</span></td><td class="num">942 €</td><td class="num strong">188 €</td></tr><tr><td>6</td><td><a href="https://it.airbnb.com/rooms/871783436831386556" target="_blank" rel="noopener">CracWoW San Sebastiano</a></td><td>Stare Miasto</td><td>4,55<span class="muted"> (29)</span></td><td class="num">1003 €</td><td class="num strong">201 €</td></tr><tr><td>7</td><td><a href="https://www.booking.com/hotel/pl/city-center-party-apartment-sz21.it.html" target="_blank" rel="noopener">Urban Nest Szewska 21</a></td><td>Stare Miasto</td><td>7,6<span class="muted"> (145)</span></td><td class="num">1076 €</td><td class="num strong">215 €</td></tr><tr><td>8</td><td><a href="https://it.airbnb.com/rooms/1391812237403975754" target="_blank" rel="noopener">Secret Garden</a></td><td>Kleparz</td><td>4,76<span class="muted"> (66)</span></td><td class="num">1086 €</td><td class="num strong">217 €</td></tr><tr><td>9</td><td><a href="https://www.booking.com/hotel/pl/florianskaapartmenthouse.it.html" target="_blank" rel="noopener">P&J Floriańska</a></td><td>Stare Miasto</td><td>8,1<span class="muted"> (4.290)</span></td><td class="num">1288 €</td><td class="num strong">258 €</td></tr><tr><td>10</td><td><a href="https://it.airbnb.com/rooms/32483274" target="_blank" rel="noopener">22/5A quartiere ebraico</a></td><td>Kazimierz</td><td>4,94<span class="muted"> (362)</span></td><td class="num">1311 €</td><td class="num strong">262 €</td></tr></tbody>
+  </table>
+ </div>
 </section>
 
-<section id="hotel">
-<h2>Hotel e posizione</h2>
-<p class="lead">Le strutture trovate per 5 persone e 5 notti, con prezzo a persona e distanza a piedi dal centro. In mappa i blu sono gli alloggi, gli ambra i punti di riferimento.</p>
-<div class="tabs" id="city-tabs"></div>
-<div class="grid2">
-<div><div id="map"></div><div class="legend"><span><i style="background:#2563eb"></i>Alloggi</span><span><i style="background:#f59e0b"></i>Zone e punti di riferimento</span></div></div>
-<div class="card" id="hotel-list"></div>
-</div>
+<section id="tour">
+ <h2><span class="num">05 · Cosa fare</span>Tour e serate già prenotabili</h2>
+ <p class="sub">Niente programmi rigidi: queste sono le cose che a Capodanno si esauriscono prima, quindi vale la pena guardarle adesso. Prezzi indicativi GetYourGuide, cambiano con le date.</p>
+ <div class="tours">
+  <a class="tour" href="https://www.getyourguide.com/budapest-l29/new-year-s-activities-tc15/" target="_blank" rel="noopener">
+   <span class="src">Budapest · GetYourGuide</span>
+   <h4>Battello di Capodanno sul Danubio</h4>
+   <p>Cena, drink illimitati e mezzanotte sull'acqua davanti al Parlamento. Le formule con tavolo si esauriscono per prime.</p>
+   <span class="go">Vedi le crociere →</span>
+  </a>
+  <a class="tour" href="https://www.getyourguide.com/budapest-l29/clubbing-nightlife-tours-tc2161/" target="_blank" rel="noopener">
+   <span class="src">Budapest · GetYourGuide</span>
+   <h4>Pub crawl nei ruin bar</h4>
+   <p>Quattro o cinque locali tra Gozsdu e il quartiere ebraico, ingresso salta-fila e shot di benvenuto. Costa pochi euro.</p>
+   <span class="go">Vedi le serate →</span>
+  </a>
+  <a class="tour" href="https://www.getyourguide.com/budapest-l29/night-tours-tc10/" target="_blank" rel="noopener">
+   <span class="src">Budapest · GetYourGuide</span>
+   <h4>Crociera notturna con drink</h4>
+   <p>Cinquanta minuti sul Danubio con la città illuminata: la cosa più semplice da fare il 30 sera, appena atterrati.</p>
+   <span class="go">Vedi i tour →</span>
+  </a>
+  <a class="tour k" href="https://www.getyourguide.com/krakow-l40/" target="_blank" rel="noopener">
+   <span class="src">Cracovia · GetYourGuide</span>
+   <h4>Auschwitz-Birkenau con pick-up</h4>
+   <p>Sette ore, guida ufficiale e trasferimento dall'hotel. Si prenota con giorni di anticipo, i posti del 2 gennaio sono i primi a sparire.</p>
+   <span class="go">Vedi il tour →</span>
+  </a>
+  <a class="tour k" href="https://www.getyourguide.com/krakow-l40/" target="_blank" rel="noopener">
+   <span class="src">Cracovia · GetYourGuide</span>
+   <h4>Miniera di sale di Wieliczka</h4>
+   <p>Tre ore sottoterra tra gallerie e cappelle di sale, mezza giornata che si incastra bene il 30 o il 2.</p>
+   <span class="go">Vedi il tour →</span>
+  </a>
+  <a class="tour k" href="https://www.getyourguide.com/krakow-l40/" target="_blank" rel="noopener">
+   <span class="src">Cracovia · GetYourGuide</span>
+   <h4>Food tour a Kazimierz</h4>
+   <p>Due ore tra mercato, pierogi, bigos e vodka in un bar comunista: la cena divertente per un gruppo di cinque.</p>
+   <span class="go">Vedi il tour →</span>
+  </a>
+ </div>
 </section>
 
-<section id="fonti">
-<h2>Fonti</h2>
-<div class="card src">
-<p><strong>Capodanno 2026/27 — cene e locali</strong><br>
-Varsavia: <a href="https://bottegas.pl/en/new-years-eve/" target="_blank" rel="noopener">Bottegas</a> · <a href="https://enklawa.com/newyears" target="_blank" rel="noopener">Enklawa Masquerade</a> · <a href="https://theonewarsaw.pl/en/sylwester" target="_blank" rel="noopener">The One Warsaw</a> · <a href="https://events.europa.tips/new-years-eve-parties-warsaw?lang=en" target="_blank" rel="noopener">Festivaland e gli altri</a><br>
-Cracovia: <a href="https://gdzieposztuke.pl/en/events/krakow/new-years-eve" target="_blank" rel="noopener">programma del 31</a> · <a href="https://bitekrakow.com/" target="_blank" rel="noopener">Stara Zajezdnia e dove mangiano i locali</a> · <a href="https://events.europa.tips/sylwester-krakow-parties?lang=en" target="_blank" rel="noopener">balle e club</a><br>
-Berlino: <a href="https://www.berlin.de/en/tickets/party/new-year-s-eve-party-at-spindler-klatt-c9786760-339b-43c1-8b93-e42d4e853fc1/" target="_blank" rel="noopener">Spindler &amp; Klatt</a> · <a href="https://dayt.events/en/berlin/special/silvester-berlin" target="_blank" rel="noopener">elenco feste e prezzi</a> · <a href="https://berlin-enjoy.com/party/best-parties/new-years-eve-parties/" target="_blank" rel="noopener">Kulturbrauerei, Wilde Renate, Lido</a><br>
-Budapest: <a href="https://www.bettitoursbudapest.com/post/new-years-eve-budapest-2026-2027" target="_blank" rel="noopener">cene e locali</a> · <a href="https://justbudapest.com/new-years-eve-in-budapest/" target="_blank" rel="noopener">prezzi e crociere</a> · <a href="https://events.europa.tips/budapest-new-years-eve-parties?lang=en" target="_blank" rel="noopener">feste in club</a></p>
-<p><strong>Costi e trasporti</strong><br>
-Budapest: <a href="https://budapestauthority.com/en/articles/budapest-prices-2027" target="_blank" rel="noopener">prezzi 2026</a> · <a href="https://budapest-international-airport.com/taxis-in-budapest/" target="_blank" rel="noopener">taxi e Bolt</a><br>
-Cracovia: <a href="https://getyoutopia.app/en/guides/krakow-trip-cost" target="_blank" rel="noopener">costo del viaggio</a> · <a href="https://practicalpoland.com/prices/prices-in-poland/" target="_blank" rel="noopener">prezzi in Polonia</a><br>
-Varsavia: <a href="https://www.thepolandguide.com/city/warsaw/cost-guide/" target="_blank" rel="noopener">guida ai costi</a> · <a href="https://www.hootling.com/blog/taxi-costs-warsaw" target="_blank" rel="noopener">taxi</a><br>
-Berlino: <a href="https://www.walkofberlin.com/post/is-berlin-expensive-a-realistic-daily-budget-for-2026-tourists" target="_blank" rel="noopener">budget giornaliero</a> · <a href="https://www.hootling.com/blog/uber-vs-taxi-berlin" target="_blank" rel="noopener">Uber vs taxi</a></p>
-<p class="lead" style="margin:0;font-size:12.5px">Voli: ricerca live del 15/12/2026 su Wizz Air, Lufthansa, LOT, easyJet, Swiss, Air France, ITA. Alloggi: tariffe Booking.com per 5 adulti e 5 notti, rilevate il 15/12/2026. Prezzi e disponibilità cambiano durante la giornata: sono indicativi, non prenotazioni.</p>
-</div>
+<section id="zone">
+ <h2><span class="num">06 · Zone</span>Dove conviene dormire</h2>
+ <div class="zones">
+  <div class="zone-card">
+   <h3>Budapest</h3>
+   <dl>
+    <dt>VII · Erzsébetváros</dt><dd>Gozsdu e Sinagoga: è qui che si fa il Capodanno, tutto a piedi, il più rumoroso. È anche la zona con più appartamenti liberi.</dd>
+    <dt>V · Belváros</dt><dd>Váci e Basilica, sul Danubio: centralissimo e più caro, dieci minuti dal VII.</dd>
+    <dt>VI · Terézváros</dt><dd>Oktogon e Andrássy: elegante, quindici minuti dal VII. Il compromesso se qualcuno vuole dormire.</dd>
+    <dt>VIII · Józsefváros</dt><dd>Blaha e Ráday: il più economico dei centrali, attaccato al VII, alcune vie ancora ruvide. Si risparmiano 30–40 € a testa.</dd>
+    <dt>Buda · distretto I</dt><dd>Bello di giorno, ma la sera si torna sempre a Pest.</dd>
+   </dl>
+  </div>
+  <div class="zone-card">
+   <h3>Cracovia</h3>
+   <dl>
+    <dt>Stare Miasto</dt><dd>Piazza grande e tutto a portata: la posizione più comoda, i prezzi più alti.</dd>
+    <dt>Kazimierz</dt><dd>Ex quartiere ebraico, la sera si esce qui, dieci minuti dal centro. I tre alloggi più economici stanno in questa zona.</dd>
+    <dt>Kleparz</dt><dd>Appena a nord del centro, buon compromesso tra prezzo e distanza.</dd>
+    <dt>Podgórze</dt><dd>Di là dal fiume, il più economico, venti minuti a piedi o tram.</dd>
+   </dl>
+  </div>
+ </div>
 </section>
-</main>
-<footer><div class="wrap">Pagina preparata da Twin il 15 dicembre 2026 per Alessandro e il gruppo. Le tariffe sono state lette quel giorno: prima di prenotare, ricontrollate il prezzo finale con bagagli e tasse.</div></footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script>
-const DATA = {"flights":{"BER|2026-12-29|2027-01-02":[{"airline":"Wizz Air Malta","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T18:20:00+01:00","outDep":"2026-12-29T16:35:00+01:00","pp":220,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T12:15:00+01:00","retDep":"2027-01-02T10:30:00+01:00","sig":"Wizz Air Malta|2026-12-29T16:35:00+01:00|2027-01-02T10:30:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T18:20:00+01:00","outDep":"2026-12-29T16:35:00+01:00","pp":228,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T20:55:00+01:00","retDep":"2027-01-02T19:10:00+01:00","sig":"Wizz Air Malta|2026-12-29T16:35:00+01:00|2027-01-02T19:10:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T18:20:00+01:00","outDep":"2026-12-29T16:35:00+01:00","pp":243,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T20:40:00+01:00","retDep":"2027-01-02T18:55:00+01:00","sig":"Wizz Air Malta|2026-12-29T16:35:00+01:00|2027-01-02T18:55:00+01:00|0","stops":0},{"airline":"easyJet","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T15:05:00+01:00","outDep":"2026-12-29T13:15:00+01:00","pp":275,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T12:15:00+01:00","retDep":"2027-01-02T10:30:00+01:00","sig":"easyJet|2026-12-29T13:15:00+01:00|2027-01-02T10:30:00+01:00|0","stops":0},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T09:10:00+01:00","outDep":"2026-12-29T06:05:00+01:00","pp":282,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T10:40:00+01:00","retDep":"2027-01-02T06:40:00+01:00","sig":"Lufthansa|2026-12-29T06:05:00+01:00|2027-01-02T06:40:00+01:00|1","stops":1}],"BER|2026-12-29|2027-01-03":[{"airline":"Wizz Air Malta","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T18:20:00+01:00","outDep":"2026-12-29T16:35:00+01:00","pp":224,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T20:40:00+01:00","retDep":"2027-01-03T18:55:00+01:00","sig":"Wizz Air Malta|2026-12-29T16:35:00+01:00|2027-01-03T18:55:00+01:00|0","stops":0},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T09:10:00+01:00","outDep":"2026-12-29T06:05:00+01:00","pp":268,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T10:40:00+01:00","retDep":"2027-01-03T06:40:00+01:00","sig":"Lufthansa|2026-12-29T06:05:00+01:00|2027-01-03T06:40:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T14:25:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":270,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T10:40:00+01:00","retDep":"2027-01-03T06:40:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-03T06:40:00+01:00|1","stops":1},{"airline":"Wizz Air Malta","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T18:20:00+01:00","outDep":"2026-12-29T16:35:00+01:00","pp":276,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T15:10:00+01:00","retDep":"2027-01-03T13:25:00+01:00","sig":"Wizz Air Malta|2026-12-29T16:35:00+01:00|2027-01-03T13:25:00+01:00|0","stops":0},{"airline":"easyJet","bag":"","city":"BER","dep":"2026-12-29","outArr":"2026-12-29T15:05:00+01:00","outDep":"2026-12-29T13:15:00+01:00","pp":279,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T20:40:00+01:00","retDep":"2027-01-03T18:55:00+01:00","sig":"easyJet|2026-12-29T13:15:00+01:00|2027-01-03T18:55:00+01:00|0","stops":0}],"BER|2026-12-30|2027-01-02":[{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":275,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T17:55:00+01:00","retDep":"2027-01-02T13:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-02T13:40:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":275,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T10:40:00+01:00","retDep":"2027-01-02T06:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-02T06:40:00+01:00|1","stops":1},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T18:20:00+01:00","outDep":"2026-12-30T16:35:00+01:00","pp":315,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T20:40:00+01:00","retDep":"2027-01-02T18:55:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:35:00+01:00|2027-01-02T18:55:00+01:00|0","stops":0},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":330,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T17:55:00+01:00","retDep":"2027-01-02T14:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-02T14:40:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":354,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T22:05:00+01:00","retDep":"2027-01-02T17:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-02T17:40:00+01:00|1","stops":1}],"BER|2026-12-30|2027-01-03":[{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":257,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T10:40:00+01:00","retDep":"2027-01-03T06:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-03T06:40:00+01:00|1","stops":1},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T18:20:00+01:00","outDep":"2026-12-30T16:35:00+01:00","pp":290,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T20:40:00+01:00","retDep":"2027-01-03T18:55:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:35:00+01:00|2027-01-03T18:55:00+01:00|0","stops":0},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":333,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T16:30:00+01:00","retDep":"2027-01-03T13:00:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-03T13:00:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":335,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T20:50:00+01:00","retDep":"2027-01-03T17:25:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-03T17:25:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"No checked bags included","city":"BER","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":336,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T14:00:00+01:00","retDep":"2027-01-03T10:40:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-03T10:40:00+01:00|1","stops":1}],"BUD|2026-12-29|2027-01-02":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T07:50:00+01:00","outDep":"2026-12-29T06:10:00+01:00","pp":199,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T10:10:00+01:00","retDep":"2027-01-02T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-29T06:10:00+01:00|2027-01-02T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T07:50:00+01:00","outDep":"2026-12-29T06:10:00+01:00","pp":199,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T19:15:00+01:00","retDep":"2027-01-02T17:30:00+01:00","sig":"Wizz Air Malta|2026-12-29T06:10:00+01:00|2027-01-02T17:30:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T17:35:00+01:00","outDep":"2026-12-29T15:55:00+01:00","pp":216,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T10:10:00+01:00","retDep":"2027-01-02T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-29T15:55:00+01:00|2027-01-02T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T17:35:00+01:00","outDep":"2026-12-29T15:55:00+01:00","pp":216,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T19:15:00+01:00","retDep":"2027-01-02T17:30:00+01:00","sig":"Wizz Air Malta|2026-12-29T15:55:00+01:00|2027-01-02T17:30:00+01:00|0","stops":0}],"BUD|2026-12-29|2027-01-03":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T07:50:00+01:00","outDep":"2026-12-29T06:10:00+01:00","pp":169,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T10:10:00+01:00","retDep":"2027-01-03T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-29T06:10:00+01:00|2027-01-03T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T17:35:00+01:00","outDep":"2026-12-29T15:55:00+01:00","pp":186,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T10:10:00+01:00","retDep":"2027-01-03T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-29T15:55:00+01:00|2027-01-03T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T07:50:00+01:00","outDep":"2026-12-29T06:10:00+01:00","pp":249,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T19:55:00+01:00","retDep":"2027-01-03T18:10:00+01:00","sig":"Wizz Air Malta|2026-12-29T06:10:00+01:00|2027-01-03T18:10:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-29T17:35:00+01:00","outDep":"2026-12-29T15:55:00+01:00","pp":266,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T19:55:00+01:00","retDep":"2027-01-03T18:10:00+01:00","sig":"Wizz Air Malta|2026-12-29T15:55:00+01:00|2027-01-03T18:10:00+01:00|0","stops":0},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"BUD","dep":"2026-12-29","outArr":"2026-12-30T12:10:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":305,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T19:05:00+01:00","retDep":"2027-01-03T20:20:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-03T20:20:00+01:00|1","stops":1}],"BUD|2026-12-30|2027-01-02":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T07:50:00+01:00","outDep":"2026-12-30T06:10:00+01:00","pp":235,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T10:10:00+01:00","retDep":"2027-01-02T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-30T06:10:00+01:00|2027-01-02T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T07:50:00+01:00","outDep":"2026-12-30T06:10:00+01:00","pp":235,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T19:15:00+01:00","retDep":"2027-01-02T17:30:00+01:00","sig":"Wizz Air Malta|2026-12-30T06:10:00+01:00|2027-01-02T17:30:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T17:35:00+01:00","outDep":"2026-12-30T16:00:00+01:00","pp":250,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T10:10:00+01:00","retDep":"2027-01-02T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:00:00+01:00|2027-01-02T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T17:35:00+01:00","outDep":"2026-12-30T16:00:00+01:00","pp":250,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T19:15:00+01:00","retDep":"2027-01-02T17:30:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:00:00+01:00|2027-01-02T17:30:00+01:00|0","stops":0},{"airline":"Swiss International Air Lines","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T22:45:00+01:00","outDep":"2026-12-30T19:20:00+01:00","pp":412,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T17:55:00+01:00","retDep":"2027-01-02T11:40:00+01:00","sig":"Swiss International Air Lines|2026-12-30T19:20:00+01:00|2027-01-02T11:40:00+01:00|1","stops":1}],"BUD|2026-12-30|2027-01-03":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T07:50:00+01:00","outDep":"2026-12-30T06:10:00+01:00","pp":205,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T10:10:00+01:00","retDep":"2027-01-03T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-30T06:10:00+01:00|2027-01-03T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T17:35:00+01:00","outDep":"2026-12-30T16:00:00+01:00","pp":220,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T10:10:00+01:00","retDep":"2027-01-03T08:25:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:00:00+01:00|2027-01-03T08:25:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T07:50:00+01:00","outDep":"2026-12-30T06:10:00+01:00","pp":285,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T19:55:00+01:00","retDep":"2027-01-03T18:10:00+01:00","sig":"Wizz Air Malta|2026-12-30T06:10:00+01:00|2027-01-03T18:10:00+01:00|0","stops":0},{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T17:35:00+01:00","outDep":"2026-12-30T16:00:00+01:00","pp":300,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T19:55:00+01:00","retDep":"2027-01-03T18:10:00+01:00","sig":"Wizz Air Malta|2026-12-30T16:00:00+01:00|2027-01-03T18:10:00+01:00|0","stops":0},{"airline":"Swiss International Air Lines","bag":"No checked bags included","city":"BUD","dep":"2026-12-30","outArr":"2026-12-30T22:45:00+01:00","outDep":"2026-12-30T19:20:00+01:00","pp":413,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T10:40:00+01:00","retDep":"2027-01-03T06:40:00+01:00","sig":"Swiss International Air Lines|2026-12-30T19:20:00+01:00|2027-01-03T06:40:00+01:00|1","stops":1}],"KRK|2026-12-29|2027-01-02":[{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T20:50:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":253,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T09:45:00+01:00","retDep":"2027-01-02T05:35:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-02T05:35:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-30T11:20:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":284,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T15:00:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-02T15:00:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-30T11:20:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":284,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T13:25:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-02T13:25:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-30T11:20:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":333,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T12:00:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-02T12:00:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-30T11:20:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":408,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T08:45:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-02T08:45:00+01:00|1","stops":1}],"KRK|2026-12-29|2027-01-03":[{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T20:50:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":267,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T19:05:00+01:00","retDep":"2027-01-03T18:15:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-03T18:15:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T20:50:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":432,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T19:05:00+01:00","retDep":"2027-01-03T13:25:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-03T13:25:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T20:50:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":432,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T19:05:00+01:00","retDep":"2027-01-03T12:00:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-03T12:00:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T20:50:00+01:00","outDep":"2026-12-29T10:25:00+01:00","pp":432,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T19:05:00+01:00","retDep":"2027-01-03T15:00:00+01:00","sig":"LOT Polish Airlines|2026-12-29T10:25:00+01:00|2027-01-03T15:00:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"1 checked bag included","city":"KRK","dep":"2026-12-29","outArr":"2026-12-29T23:40:00+01:00","outDep":"2026-12-29T17:15:00+01:00","pp":444,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T09:10:00+01:00","retDep":"2027-01-03T13:30:00+01:00","sig":"Lufthansa|2026-12-29T17:15:00+01:00|2027-01-03T13:30:00+01:00|1","stops":1}],"KRK|2026-12-30|2027-01-02":[{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T23:50:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":344,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T09:45:00+01:00","retDep":"2027-01-02T05:35:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-02T05:35:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T14:20:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":375,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T15:00:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-02T15:00:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T14:20:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":375,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T13:25:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-02T13:25:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T14:20:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":423,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T19:05:00+01:00","retDep":"2027-01-02T12:00:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-02T12:00:00+01:00|1","stops":1}],"KRK|2026-12-30|2027-01-03":[{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T23:50:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":357,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T19:05:00+01:00","retDep":"2027-01-03T18:15:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-03T18:15:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"1 checked bag included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T12:50:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":444,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T09:10:00+01:00","retDep":"2027-01-03T13:30:00+01:00","sig":"Lufthansa|2026-12-30T06:05:00+01:00|2027-01-03T13:30:00+01:00|1","stops":1},{"airline":"ITA Airways","bag":"1 checked bag included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T12:50:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":462,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T09:10:00+01:00","retDep":"2027-01-03T13:30:00+01:00","sig":"ITA Airways|2026-12-30T06:05:00+01:00|2027-01-03T13:30:00+01:00|1","stops":1},{"airline":"Air Dolomiti","bag":"1 checked bag included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T12:50:00+01:00","outDep":"2026-12-30T06:05:00+01:00","pp":516,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T08:35:00+01:00","retDep":"2027-01-03T13:30:00+01:00","sig":"Air Dolomiti|2026-12-30T06:05:00+01:00|2027-01-03T13:30:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"KRK","dep":"2026-12-30","outArr":"2026-12-30T16:15:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":522,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T19:05:00+01:00","retDep":"2027-01-03T15:00:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-03T15:00:00+01:00|1","stops":1}],"WAW|2026-12-29|2027-01-02":[{"airline":"Lufthansa","bag":"","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":205,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T12:25:00+01:00","retDep":"2027-01-02T06:05:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-02T06:05:00+01:00|1","stops":1},{"airline":"Swiss International Air Lines","bag":"","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T18:55:00+01:00","outDep":"2026-12-29T15:10:00+01:00","pp":209,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T12:25:00+01:00","retDep":"2027-01-02T06:05:00+01:00","sig":"Swiss International Air Lines|2026-12-29T15:10:00+01:00|2027-01-02T06:05:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":215,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T21:10:00+01:00","retDep":"2027-01-02T17:10:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-02T17:10:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":217,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T10:40:00+01:00","retDep":"2027-01-02T06:30:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-02T06:30:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":218,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T14:15:00+01:00","retDep":"2027-01-02T09:50:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-02T09:50:00+01:00|1","stops":1}],"WAW|2026-12-29|2027-01-03":[{"airline":"Lufthansa","bag":"1 bag, 23KG each","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":201,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T17:55:00+01:00","retDep":"2027-01-03T13:55:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-03T13:55:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"1 bag, 23KG each","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":201,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T22:05:00+01:00","retDep":"2027-01-03T17:00:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-03T17:00:00+01:00|1","stops":1},{"airline":"Swiss International Air Lines","bag":"1 bag, 23KG each","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T18:55:00+01:00","outDep":"2026-12-29T15:10:00+01:00","pp":204,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T22:05:00+01:00","retDep":"2027-01-03T17:00:00+01:00","sig":"Swiss International Air Lines|2026-12-29T15:10:00+01:00|2027-01-03T17:00:00+01:00|1","stops":1},{"airline":"Swiss International Air Lines","bag":"1 bag, 23KG each","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T18:55:00+01:00","outDep":"2026-12-29T15:10:00+01:00","pp":204,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T17:55:00+01:00","retDep":"2027-01-03T13:55:00+01:00","sig":"Swiss International Air Lines|2026-12-29T15:10:00+01:00|2027-01-03T13:55:00+01:00|1","stops":1},{"airline":"Lufthansa","bag":"1 bag, 23KG each","city":"WAW","dep":"2026-12-29","outArr":"2026-12-29T16:15:00+01:00","outDep":"2026-12-29T09:50:00+01:00","pp":204,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T14:15:00+01:00","retDep":"2027-01-03T07:30:00+01:00","sig":"Lufthansa|2026-12-29T09:50:00+01:00|2027-01-03T07:30:00+01:00|1","stops":1}],"WAW|2026-12-30|2027-01-02":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T07:00:00+01:00","pp":240,"refund":true,"ret":"2027-01-02","retArr":"2027-01-02T12:00:00+01:00","retDep":"2027-01-02T09:45:00+01:00","sig":"Wizz Air Malta|2026-12-30T07:00:00+01:00|2027-01-02T09:45:00+01:00|0","stops":0},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T22:05:00+01:00","outDep":"2026-12-30T15:55:00+01:00","pp":437,"refund":false,"ret":"2027-01-02","retArr":"2027-01-03T10:00:00+01:00","retDep":"2027-01-02T06:35:00+01:00","sig":"Air France|2026-12-30T15:55:00+01:00|2027-01-02T06:35:00+01:00|1","stops":1},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-31T12:05:00+01:00","outDep":"2026-12-30T18:30:00+01:00","pp":449,"refund":false,"ret":"2027-01-02","retArr":"2027-01-03T10:00:00+01:00","retDep":"2027-01-02T06:35:00+01:00","sig":"Air France|2026-12-30T18:30:00+01:00|2027-01-02T06:35:00+01:00|1","stops":1},{"airline":"LOT Polish Airlines","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T12:40:00+01:00","outDep":"2026-12-30T10:25:00+01:00","pp":461,"refund":false,"ret":"2027-01-02","retArr":"2027-01-02T09:45:00+01:00","retDep":"2027-01-02T07:30:00+01:00","sig":"LOT Polish Airlines|2026-12-30T10:25:00+01:00|2027-01-02T07:30:00+01:00|0","stops":0},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T22:05:00+01:00","outDep":"2026-12-30T12:40:00+01:00","pp":476,"refund":false,"ret":"2027-01-02","retArr":"2027-01-03T10:00:00+01:00","retDep":"2027-01-02T06:35:00+01:00","sig":"Air France|2026-12-30T12:40:00+01:00|2027-01-02T06:35:00+01:00|1","stops":1}],"WAW|2026-12-30|2027-01-03":[{"airline":"Wizz Air Malta","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T09:10:00+01:00","outDep":"2026-12-30T07:00:00+01:00","pp":190,"refund":true,"ret":"2027-01-03","retArr":"2027-01-03T12:00:00+01:00","retDep":"2027-01-03T09:45:00+01:00","sig":"Wizz Air Malta|2026-12-30T07:00:00+01:00|2027-01-03T09:45:00+01:00|0","stops":0},{"airline":"Swiss International Air Lines","bag":"1 checked bag included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-31T13:45:00+01:00","outDep":"2026-12-30T19:20:00+01:00","pp":429,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T15:10:00+01:00","retDep":"2027-01-03T20:40:00+01:00","sig":"Swiss International Air Lines|2026-12-30T19:20:00+01:00|2027-01-03T20:40:00+01:00|1","stops":1},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T22:05:00+01:00","outDep":"2026-12-30T15:55:00+01:00","pp":436,"refund":false,"ret":"2027-01-03","retArr":"2027-01-04T10:00:00+01:00","retDep":"2027-01-03T18:55:00+01:00","sig":"Air France|2026-12-30T15:55:00+01:00|2027-01-03T18:55:00+01:00|1","stops":1},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T22:05:00+01:00","outDep":"2026-12-30T15:55:00+01:00","pp":436,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T23:00:00+01:00","retDep":"2027-01-03T17:25:00+01:00","sig":"Air France|2026-12-30T15:55:00+01:00|2027-01-03T17:25:00+01:00|1","stops":1},{"airline":"Air France","bag":"No checked bags included","city":"WAW","dep":"2026-12-30","outArr":"2026-12-30T22:05:00+01:00","outDep":"2026-12-30T15:55:00+01:00","pp":437,"refund":false,"ret":"2027-01-03","retArr":"2027-01-03T23:00:00+01:00","retDep":"2027-01-03T06:35:00+01:00","sig":"Air France|2026-12-30T15:55:00+01:00|2027-01-03T06:35:00+01:00|1","stops":1}]},"hotels":{"BER":[{"addr":"Ella-Trebe-Straße 9, Mitte, 10557 Berlin, Germany","city":"BER","lat":52.52420497280893,"lng":13.368156552314758,"name":"MEININGER Hotel Berlin Hauptbahnhof","pp":110,"price":551,"rating":7.6,"reviews":14141,"type":"hotel","url":"https://www.booking.com/hotel/de/meininger-berlin-hauptbahnhof.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":3.1,"walk":50},{"addr":"Albrechtstr. 25/Ecke Reinhardtstr., Mitte, 10117 Berlin, Germany","city":"BER","lat":52.52370233663726,"lng":13.38360607624054,"name":"B&B HOTEL Berlin-Mitte","pp":122,"price":608,"rating":7.8,"reviews":3672,"type":"hotel","url":"https://www.booking.com/hotel/de/best-western-berlin-mitte.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":2,"walk":33},{"addr":"Leipziger Platz 12, Mitte, 10117 Berlin, Germany","city":"BER","lat":52.5100134,"lng":13.379621400000019,"name":"Motel One Berlin-Potsdamer Platz","pp":133,"price":663,"rating":8.5,"reviews":3555,"type":"hotel","url":"https://www.booking.com/hotel/de/motel-one-berlin-leipziger-platz.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":2.6,"walk":43},{"addr":"Katharina-Paulus-Str. 5, Mitte, 10557 Berlin, Germany","city":"BER","lat":52.52384023576977,"lng":13.36715742945671,"name":"IntercityHotel Berlin Hauptbahnhof","pp":158,"price":791,"rating":8,"reviews":9811,"type":"hotel","url":"https://www.booking.com/hotel/de/intercityhotel-berlin-hbf.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":3.1,"walk":51},{"addr":"Leipziger Str. 106 - 111, Mitte, 10117 Berlin, Germany","city":"BER","lat":52.51040160401407,"lng":13.388530611991882,"name":"NH Collection Berlin Mitte am Checkpoint Charlie","pp":160,"price":800,"rating":8.5,"reviews":8431,"type":"hotel","url":"https://www.booking.com/hotel/de/nhberlinmitte.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":2.1,"walk":34},{"addr":"Friedrichstraße 151, Mitte, 10117 Berlin, Germany","city":"BER","lat":52.51850918083501,"lng":13.388483673334122,"name":"Maritim proArte Hotel Berlin","pp":162,"price":810,"rating":8.6,"reviews":10727,"type":"hotel","url":"https://www.booking.com/hotel/de/maritimberlin.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":1.7,"walk":28},{"addr":"Chausseestr. 33, Mitte, 10115 Berlin, Germany","city":"BER","lat":52.532792961189514,"lng":13.380414247512817,"name":"INNSiDE by Meliá Berlin Mitte","pp":180,"price":902,"rating":8.6,"reviews":4690,"type":"hotel","url":"https://www.booking.com/hotel/de/innside-by-melia-berlin-mitte.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":2.5,"walk":41}],"BUD":[{"addr":"1052 Budapest, Semmelweis utca 25, Hungary","city":"BUD","lat":47.4957045,"lng":19.0572538,"name":"La Rouge Boutique Hotel","pp":331,"price":1653,"rating":9.6,"reviews":77,"type":"hotel","url":"https://www.booking.com/hotel/hu/la-rouge-boutique.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.5,"walk":8},{"addr":"1053 Budapest, Kecskeméti utca 14., Hungary","city":"BUD","lat":47.490039580273496,"lng":19.061096906661987,"name":"Mercure Budapest Korona","pp":338,"price":1690,"rating":8.7,"reviews":1337,"type":"hotel","url":"https://www.booking.com/hotel/hu/mercure-budapest-korona.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":1,"walk":17},{"addr":"1075 Budapest, Madách Tér 2, Hungary","city":"BUD","lat":47.49724888379995,"lng":19.057148694992065,"name":"Leonardo Boutique Hotel Budapest M-Square","pp":341,"price":1705,"rating":8.6,"reviews":4019,"type":"hotel","url":"https://www.booking.com/hotel/hu/leonardo-boutique-hotel-budapest-m-square.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.5,"walk":8},{"addr":"1065 Budapest, Bajcsy-Zsilinszky út 7, Hungary","city":"BUD","lat":47.498882,"lng":19.055137,"name":"Gellerico Apartments Deák Square","pp":370,"price":1852,"rating":8.9,"reviews":821,"type":"aparthotel","url":"https://www.booking.com/hotel/hu/classy-apartments-deak-square.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.4,"walk":7},{"addr":"1075 Budapest, Rumbach Sebestyén utca 14., Hungary","city":"BUD","lat":47.49772285384779,"lng":19.05806064605713,"name":"Roombach Hotel Budapest Center","pp":380,"price":1901,"rating":9,"reviews":6764,"type":"hotel","url":"https://www.booking.com/hotel/hu/roombach-budapest-center.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.5,"walk":9},{"addr":"1061 Budapest, 16 Király utca, Hungary","city":"BUD","lat":47.498934,"lng":19.057572,"name":"Barceló Budapest","pp":394,"price":1968,"rating":9.1,"reviews":3573,"type":"hotel","url":"https://www.booking.com/hotel/hu/barcelo-budapest.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.6,"walk":9},{"addr":"1073 Budapest, 25 Kertész utca, Hungary","city":"BUD","lat":47.500558,"lng":19.067004,"name":"Vagabond SOHO","pp":426,"price":2129,"rating":8.3,"reviews":3968,"type":"aparthotel","url":"https://www.booking.com/hotel/hu/vagabond-soho.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":1.3,"walk":21},{"addr":"1061 Budapest, Király utca 8., Hungary","city":"BUD","lat":47.498394631173575,"lng":19.056576192342618,"name":"7Seasons Apartments Budapest","pp":716,"price":3580,"rating":8.9,"reviews":9748,"type":"aparthotel","url":"https://www.booking.com/hotel/hu/7seasons-apartments-budapest.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.5,"walk":8}],"KRK":[{"addr":"ul. Pijarska 17, Old Town, 31-015 Kraków, Poland","city":"KRK","lat":50.064808132677925,"lng":19.940880239009857,"name":"Hotel Polski Pod Białym Orłem","pp":168,"price":841,"rating":9.2,"reviews":3724,"type":"hotel","url":"https://www.booking.com/hotel/pl/polski-pod-bialym-orlem.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.4,"walk":7},{"addr":"Floriańska 39, Old Town, 31-019 Kraków, Poland","city":"KRK","lat":50.063101957357,"lng":19.940116808564,"name":"21 Floriańska Street Apartments","pp":221,"price":1106,"rating":8.6,"reviews":1079,"type":"aparthotel","url":"https://www.booking.com/hotel/pl/21-florianska-street-apartments.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.3,"walk":4},{"addr":"Dunajewskiego 2/6, Old Town, 31-133 Kraków, Poland","city":"KRK","lat":50.064027661526936,"lng":19.9334965828034,"name":"Apartament z jacuzzi Kraków Rynek","pp":255,"price":1277,"rating":8.5,"reviews":639,"type":"aparthotel","url":"https://www.booking.com/hotel/pl/aparthotel-dunajewski-krakow.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.4,"walk":6},{"addr":"Gołębia 2, Old Town, 31-007 Kraków, Poland","city":"KRK","lat":50.060208215531304,"lng":19.935802817344666,"name":"Aparthotel Stare Miasto","pp":288,"price":1440,"rating":8.8,"reviews":2888,"type":"aparthotel","url":"https://www.booking.com/hotel/pl/aparthotel.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.2,"walk":3},{"addr":"Floriańska 39 (Reception), Old Town, 30-021 Kraków, Poland","city":"KRK","lat":50.063759910288276,"lng":19.941003218391376,"name":"P&J Apartments Floriańska","pp":302,"price":1511,"rating":8.1,"reviews":4290,"type":"apartment","url":"https://www.booking.com/hotel/pl/florianskaapartmenthouse.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.4,"walk":6},{"addr":"Florianska 39 (Reception), Old Town, 30-009 Kraków, Poland","city":"KRK","lat":50.06382123783446,"lng":19.940675537689003,"name":"P&J Apartamenty Św. Krzyża","pp":319,"price":1595,"rating":7.9,"reviews":943,"type":"apartment","url":"https://www.booking.com/hotel/pl/p-j-apartamenty-krakow.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.3,"walk":6},{"addr":"Pl. Szczepański 2/9, Old Town, 31-011 Kraków, Poland","city":"KRK","lat":50.063530490362126,"lng":19.93503302335739,"name":"Antique Apartments Plac Szczepański","pp":336,"price":1678,"rating":8.7,"reviews":1135,"type":"aparthotel","url":"https://www.booking.com/hotel/pl/antiqueapartmentskrakow.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.3,"walk":4}],"WAW":[{"addr":"Marszałkowska 94/98, Sródmiescie, 00-510 Warsaw, Poland","city":"WAW","lat":52.22933059049191,"lng":21.01258099079132,"name":"Novotel Warszawa Centrum","pp":173,"price":863,"rating":8.9,"reviews":19865,"type":"hotel","url":"https://www.booking.com/hotel/pl/novotelwarszawacentrumwarszawa.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0,"walk":2},{"addr":"Wspólna 41 m. 65, Sródmiescie, 00-514 Warsaw, Poland","city":"WAW","lat":52.2283718,"lng":21.0092918,"name":"Apartament Centrum","pp":226,"price":1128,"rating":8.2,"reviews":391,"type":"apartment","url":"https://www.booking.com/hotel/pl/apartament-centrum-warszawa8.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.2,"walk":4},{"addr":"Widok 22, Sródmiescie, 00-023 Warsaw, Poland","city":"WAW","lat":52.2312984,"lng":21.0129091,"name":"Warsaw Art Studios with Mezzanine by BookingHost","pp":252,"price":1259,"rating":8.5,"reviews":75,"type":"apartment","url":"https://www.booking.com/hotel/pl/warsaw-art-studios-with-mezzanine-by-bookinghost.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.2,"walk":3},{"addr":"Chmielna, 35, Sródmiescie, 00-021 Warsaw, Poland","city":"WAW","lat":52.2316274,"lng":21.0117734,"name":"Central Warsaw Apartments near the Palace of Culture and Science by Heyrent","pp":254,"price":1269,"rating":7.8,"reviews":49,"type":"apartment","url":"https://www.booking.com/hotel/pl/elegant-6th-floor-studio-in-the-strict-center-of-warsaw-with-beautiful-city-view.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.2,"walk":4},{"addr":"Nowogrodzka 44, Sródmiescie, 00-695 Warsaw, Poland","city":"WAW","lat":52.2283718,"lng":21.0092918,"name":"Form Space - Young Art Apartments Warsaw","pp":276,"price":1380,"rating":8.5,"reviews":25,"type":"aparthotel","url":"https://www.booking.com/hotel/pl/form-space-young-art-apartaments-warsaw.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.2,"walk":4},{"addr":"Kolejowa 45/82, Wola, 01-210 Warsaw, Poland","city":"WAW","lat":52.2264006,"lng":20.9819159,"name":"Modern Apartment near Metro Warsaw Center - Kolejowa","pp":301,"price":1504,"rating":null,"reviews":null,"type":"apartment","url":"https://www.booking.com/hotel/pl/warsaw-kolejowa-2.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":2.1,"walk":34},{"addr":"Wspólna 59, Sródmiescie, 00-687 Warsaw, Poland","city":"WAW","lat":52.2263559,"lng":21.0103001,"name":"Urban Apartments- Stylish & Elegant in the Heart of Warsaw - Wspolna","pp":313,"price":1564,"rating":null,"reviews":null,"type":"apartment","url":"https://www.booking.com/hotel/pl/golden-apartments-warsaw-wspolna-59.en-gb.html?checkout=2027-01-03&lang=en-gb&group_children=0&soz=1&explicit_lang_change=1&checkin=2026-12-29&selected_currency=EUR&group_adults=5&no_rooms=1&lang_changed=1&explicit_curr_change=1","km":0.4,"walk":6}]},"living":{"BER":{"airportTransfer":5,"airportTransferNote":"biglietto ABC","beer":4.7,"city":"Berlino","coffee":3.5,"currency":"EUR","dayBudget":55,"dinnerPP":[25,35],"dinnerTwo":60,"mealCheap":7,"pass72":33.6,"taxi5km":17.9,"taxiAirport":60,"uber":"Uber 8 km 15,92 €"},"BUD":{"airportTransfer":6.85,"airportTransferNote":"bus 100E","beer":3.3,"city":"Budapest","coffee":3,"currency":"HUF ~390/€","dayBudget":50,"dinnerPP":[28,50],"dinnerTwo":55,"mealCheap":12,"pass72":15,"taxi5km":11,"taxiAirport":39,"uber":"Bolt = tariffa taxi"},"KRK":{"airportTransfer":4.7,"airportTransferNote":"treno 20 PLN","beer":4,"city":"Cracovia","coffee":3.4,"currency":"PLN ~4.25/€","dayBudget":40,"dinnerPP":[26,44],"dinnerTwo":52,"mealCheap":7,"pass72":11.6,"taxi5km":7,"taxiAirport":15,"uber":"Bolt 55–85 PLN"},"WAW":{"airportTransfer":1,"airportTransferNote":"treno S2/S3","beer":3.5,"city":"Varsavia","coffee":3,"currency":"PLN ~4.25/€","dayBudget":40,"dinnerPP":[10,19],"dinnerTwo":28,"mealCheap":7,"pass72":8.5,"taxi5km":5.4,"taxiAirport":11,"uber":"Bolt 40–55 PLN"}},"totals":{"BER":{"bag":25,"flight":224,"living":275,"nye":88,"stay":110,"total":767,"transport":45},"BUD":{"bag":25,"flight":169,"living":250,"nye":142,"stay":338,"total":952,"transport":28},"KRK":{"bag":25,"flight":267,"living":200,"nye":80,"stay":168,"total":762,"transport":22},"WAW":{"bag":0,"flight":201,"living":200,"nye":88,"stay":173,"total":674,"transport":12}},"zones":{"BER":[{"lat":52.5219,"lng":13.4132,"n":"Mitte / Alexanderplatz"},{"lat":52.5163,"lng":13.3777,"n":"Porta di Brandeburgo"},{"lat":52.499,"lng":13.403,"n":"Kreuzberg"},{"lat":52.5251,"lng":13.3694,"n":"Hauptbahnhof"}],"BUD":[{"lat":47.4965,"lng":19.051,"n":"Belváros / Vörösmarty tér"},{"lat":47.4969,"lng":19.0625,"n":"Distretto VII — ruin bar"},{"lat":47.4962,"lng":19.0397,"n":"Castello di Buda"},{"lat":47.5002,"lng":19.083,"n":"Keleti (stazione)"}],"KRK":[{"lat":50.0616,"lng":19.9373,"n":"Rynek Główny"},{"lat":50.051,"lng":19.946,"n":"Kazimierz"},{"lat":50.054,"lng":19.9354,"n":"Wawel"},{"lat":50.0683,"lng":19.9473,"n":"Stazione Główny"}],"WAW":[{"lat":52.2497,"lng":21.0122,"n":"Città Vecchia"},{"lat":52.23,"lng":21.011,"n":"Śródmieście"},{"lat":52.252,"lng":21.034,"n":"Praga"},{"lat":52.2286,"lng":21.003,"n":"Stazione Centrale"}]},"nye":{"WAW":{"city":"Varsavia","combo":"Bottegas + Enklawa","tot":88,"note":"La combinazione più vicina a quello che avete descritto: si cena alle 19, il DJ parte subito e alle 21:30 si è già dentro il locale.","items":[{"n":"Bottegas Śródmieście","k":"Cena + DJ","d":"Menù alla carta (pizza, pasta, antipasti), DJ dalle 19:00 fino alle 2:00. Minimo 200 zł: 50 di ticket + 150 di consumazioni.","p":"47 €","low":47,"b":"in","u":"https://bottegas.pl/en/new-years-eve/"},{"n":"Enklawa — Masquerade","k":"Solo locale","d":"Due piste, spettacoli, dress code maschere. Ingresso dalle 21:30, posti in piedi 179 zł in prevendita e 199 zł alla porta.","p":"41 €","low":41,"b":"in","u":"https://enklawa.com/newyears"},{"n":"Enklawa — VIP dinner + party","k":"Cena + locale","d":"Tre portate (capesante, anatra o merluzzo nero), mezza bottiglia di vino, poi la festa. Solo 35 coperti a sedere.","p":"160 €","low":160,"b":"out","u":"https://enklawa.com/newyears"},{"n":"Festivaland @ EXPO XXI","k":"Festival","d":"Tre palchi, Darude, Blasterjaxx, Quintino. La notte più grande della città, ma è un festival e non una cena.","p":"63-82 €","low":63,"b":"in","u":"https://events.europa.tips/new-years-eve-parties-warsaw?lang=en"},{"n":"The One Warsaw","k":"Cena + locale","d":"Cena a sedere con menù dedicato e Moët, party dalle 20:00. Tavoli da 2 a 450-499 zł a testa.","p":"103 €","low":103,"b":"out","u":"https://theonewarsaw.pl/en/sylwester"}]},"KRK":{"city":"Cracovia","combo":"Forum (vista Wawel) + Brokat","tot":80,"note":"Nessun evento comunale all'aperto né fuochi: il 31 a Cracovia si fa per locali, balli e cene. Chi cerca la piazza resterà deluso.","items":[{"n":"Forum Fun & Food","k":"Cena + spettacolo","d":"Capodanno con vista sul Wawel, cena e intrattenimento dalle 20:00. Il miglior rapporto qualità-prezzo della città.","p":"57 €","low":57,"b":"in","u":"https://gdzieposztuke.pl/en/events/krakow/new-years-eve"},{"n":"Brokat Klub","k":"Locale","d":"Festa in stile PRL, musica polacca anni '80 e '90, ingresso 100 zł. Giovane e senza formalità.","p":"23 €","low":23,"b":"in","u":"https://gdzieposztuke.pl/en/events/krakow/new-years-eve"},{"n":"Klub pod Jaszczurami","k":"Ballo","d":"Bal sylwestrowy nella cantina sotto il Rynek, drink di benvenuto e spumante a mezzanotte. Da 199 zł in prevendita.","p":"46 €","low":46,"b":"in","u":"https://events.europa.tips/sylwester-krakow-parties?lang=en"},{"n":"Piwnica pod Złotą Pipą","k":"Cena + dancefloor","d":"Cena nella cantina storica di via Floriańska e pista anni '80/'90. Il cenone più classico, il più caro.","p":"137 €","low":137,"b":"out","u":"https://events.europa.tips/sylwester-krakow-parties?lang=en"},{"n":"Stara Zajezdnia","k":"Cena + open bar","d":"La Vida Loca, tema spagnolo-messicano, buffet e open bar a fasce. 585-709 zł a testa.","p":"134 €","low":134,"b":"out","u":"https://bitekrakow.com/"}]},"BER":{"city":"Berlino","combo":"Cena in Mitte + Spindler & Klatt","tot":88,"note":"Qui la cena non è il problema: quasi tutti i ristoranti restano sotto i 50 €. Il 31 si gioca tutto su quale club scegliete.","items":[{"n":"Cena in Mitte","k":"Cena","d":"Nessun menù obbligato nella maggior parte dei locali: una cena carina sta tra 30 e 50 € a testa, vino incluso.","p":"30-50 €","low":40,"b":"in","u":"https://berlin-enjoy.com/party/best-parties/new-years-eve-parties/"},{"n":"Spindler & Klatt — Discotheque","k":"Locale","d":"Due piani sulla Sprea, terrazza riscaldata, house e R&B. Ingresso da 38 €, si può comprare alla porta.","p":"38 €","low":38,"b":"in","u":"https://www.berlin.de/en/tickets/party/new-year-s-eve-party-at-spindler-klatt-c9786760-339b-43c1-8b93-e42d4e853fc1/"},{"n":"DNA Club — Skyline at Kotti","k":"Locale","d":"Rooftop su Kottbusser Tor, musica live e DJ. Uno dei biglietti più bassi della città.","p":"28-35 €","low":28,"b":"in","u":"https://dayt.events/en/berlin/special/silvester-berlin"},{"n":"Kulturbrauerei","k":"Locale","d":"Otto club e bar nel cortile di Prenzlauer Berg con un biglietto solo. Per chi non vuole decidere in anticipo.","p":"44 €","low":44,"b":"in","u":"https://berlin-enjoy.com/party/best-parties/new-years-eve-parties/"},{"n":"Wilde Renate","k":"Rave","d":"Sessanta ore di rave dal 31 alle 22:00. 22-35 € per un giorno, 49 € l'intero evento.","p":"22-35 €","low":22,"b":"in","u":"https://berlin-enjoy.com/party/best-parties/new-years-eve-parties/"},{"n":"Spreepalais Alexanderplatz","k":"Cena + open bar","d":"Buffet, open bar e fuochi nel cortile, due piste. Comodo ma turistico, e si paga tutto in anticipo.","p":"99-116 €","low":99,"b":"out","u":"https://www.berlin.de/en/tickets/party/new-year-s-eve-all-inclusive-package-at-the-spreepalais-alexanderplatz/2026-12-31-silvester-2026-27-all-inclusive-db09fa14-ab23-4b50-8d5c-07fc1ddb0059/"}]},"BUD":{"city":"Budapest","combo":"Retek + wristband ruin bar","tot":142,"note":"L'unica delle quattro in cui il cenone costa più del volo. I menù del 31 partono da 38.900 HUF e arrivano a 102.990.","items":[{"n":"Retek Bisztró","k":"Cena","d":"Quattro portate, musica dal vivo, due turni (18:00 e 20:30). 38.900 HUF con bevande selezionate e spumante. Il cenone più onesto della città.","p":"97 €","low":97,"b":"out","u":"https://www.bettitoursbudapest.com/post/new-years-eve-budapest-2026-2027"},{"n":"Instant-Fogas / Akvárium / A38","k":"Locale","d":"Wristband in prevendita per i grandi club e i ruin bar del Distretto VII: si salta la fila al freddo.","p":"25-65 €","low":45,"b":"in","u":"https://justbudapest.com/new-years-eve-in-budapest/"},{"n":"Retro Mánia","k":"Locale","d":"Disco retro a Óbuda, ingresso 8.000 HUF in piedi, 10.000 a sedere. Dopo mezzanotte 3.000 HUF se resta posto.","p":"20 €","low":20,"b":"in","u":"https://events.europa.tips/budapest-new-years-eve-parties?lang=en"},{"n":"ÉS Bisztró (Kempinski)","k":"Cena","d":"Quattro portate, musica dal vivo, champagne Piper-Heidsieck. 69.000 HUF più servizio.","p":"172 €","low":172,"b":"out","u":"https://www.bettitoursbudapest.com/post/new-years-eve-budapest-2026-2027"},{"n":"Gundel","k":"Cena","d":"Il cenone storico di Budapest: menù servito, vini ungheresi, orchestra e lenticchie a mezzanotte. 102.990 HUF.","p":"250 €","low":250,"b":"out","u":"https://backpacktrip.cz/en/new-years-eve-in-budapest/"}]}},"dates":[{"k":"2026-12-29|2027-01-03","l":"29/12 → 3/1","s":"5 notti"},{"k":"2026-12-30|2027-01-03","l":"30/12 → 3/1","s":"4 notti"},{"k":"2026-12-29|2027-01-02","l":"29/12 → 2/1","s":"4 notti"},{"k":"2026-12-30|2027-01-02","l":"30/12 → 2/1","s":"3 notti"}],"daily":{"WAW":{"lunch":7,"dinner":14.5,"coffee":3,"transport":2,"cocktail":9,"beer":5},"KRK":{"lunch":7,"dinner":35,"coffee":3.4,"transport":2,"cocktail":7.5,"beer":3.5},"BER":{"lunch":7,"dinner":30,"coffee":3.5,"transport":4,"cocktail":12,"beer":4.7},"BUD":{"lunch":12,"dinner":39,"coffee":3,"transport":2,"cocktail":7,"beer":4}}};
-const CITY = {WAW:{n:'Varsavia',f:'🇵🇱'},KRK:{n:'Cracovia',f:'🇵🇱'},BER:{n:'Berlino',f:'🇩🇪'},BUD:{n:'Budapest',f:'🇭🇺'}};
-const ORDER = Object.keys(DATA.totals).sort(function(a,b){return DATA.totals[a].total-DATA.totals[b].total;});
-const WIN = ORDER[0];
-function eur(v){ return v + ' €'; }
-function hh(iso){ return iso.slice(11,16); }
-function dd(iso){ return iso.slice(8,10) + '/' + iso.slice(5,7); }
-function el(id){ return document.getElementById(id); }
+<footer>
+ <strong>Fonti e metodo.</strong> Voli: ricerca live del 15 dicembre 2026 su tariffe per 5 passeggeri da Malpensa, andata 30/12 e ritorno 3/1, prezzi totali e a testa comprensivi delle tasse. Alloggi: <a href="https://www.booking.com" target="_blank" rel="noopener">Booking.com</a> e <a href="https://www.airbnb.it" target="_blank" rel="noopener">Airbnb</a>, 5 ospiti, una unità per il gruppo, prezzi totali del soggiorno come esposti dalle piattaforme. Trasporti: tariffe ufficiali <a href="https://bkk.hu" target="_blank" rel="noopener">BKK</a> (pass 72h 5.750 fiorini, bus 100E 2.500) e <a href="https://ztp.krakow.pl" target="_blank" rel="noopener">ZTP Kraków</a> (pass 72h, treno aeroporto). Cibo e drink: listini locali dicembre 2026, cambio 400 HUF = 1 € e 4,37 PLN = 1 €. Tour: <a href="https://www.getyourguide.com" target="_blank" rel="noopener">GetYourGuide</a>.
+ <div class="credit">Foto di testa: Parlamento di Budapest (Wikimedia Commons, CC BY-SA) e Piazza del Mercato a Cracovia di notte (Wikimedia Commons). Le foto degli alloggi sono quelle pubblicate su Airbnb dai rispettivi host. I prezzi sotto Capodanno cambiano in fretta: quello che convince va bloccato, meglio con cancellazione gratuita.</div>
+</footer>
 
-/* KPI */
-(function(){
-var w = DATA.totals['BER'];
-var html = '';
-html += '<div class="kpi"><div class="l">La scelta</div><div class="v">' + eur(w.total) + '</div><div class="s">a testa &middot; Berlino</div></div>';
-html += '<div class="kpi"><div class="l">Volo migliore</div><div class="v">224 &euro;</div><div class="s">Wizz diretto &middot; 29/12 &rarr; 3/1</div></div>';
-html += '<div class="kpi"><div class="l">Sera del 31</div><div class="v">88 &euro;</div><div class="s">cena + club &middot; a testa</div></div>';
-html += '<div class="kpi"><div class="l">Al via</div><div class="v">14 giorni</div><div class="s">partenza 29 dicembre</div></div>';
-el('kpis').innerHTML = html;
-})();
-
-/* ALTERNATIVE */
-(function(){
-var copy = {
-WAW:'Meno cara di tutte: 674 € a testa. Bottegas 47 € piu Enklawa 41 €, stessa formula, citta piu piccola e piu fredda.',
-KRK:'La più bella da girare a piedi: Rynek, Kazimierz, il Wawel. Cena del 31 a 57 € con vista sul castello.',
-BER:'Se il 31 per voi è musica: Tresor, Wilde Renate, otto club con un biglietto. Cena sotto i 50 €.',
-BUD:'La mezzanotte più scenografica, sul Danubio. Ma il cenone costa tre volte Varsavia.'
-};
-var when = {
-WAW:'Sceglietela se volete risparmiare 93 € a testa',
-KRK:'Sceglietela se accettate uno scalo a Varsavia',
-BER:'Sceglietela se volete la notte più lunga',
-BUD:'Sceglietela se il budget è un tema secondario'
-};
-var html = '';
-ORDER.filter(function(k){return k!=='BER';}).forEach(function(k){
-var t = DATA.totals[k], d = t.total - DATA.totals[WIN].total;
-html += '<div class="card alt">'
-+ '<h4>' + CITY[k].f + ' ' + CITY[k].n + '</h4>'
-+ '<div class="price">' + eur(t.total) + '</div>'
-+ '<div class="delta">+' + d + ' € a testa rispetto a ' + CITY[WIN].n + '</div>'
-+ '<p>' + copy[k] + '</p>'
-+ '<div class="when">' + when[k] + '</div></div>';
-});
-el('alts').innerHTML = html;
-})();
-
-/* TOTALI */
-(function(){
-var max = DATA.totals[ORDER[ORDER.length-1]].total;
-var segs = [['flight','#2563eb'],['stay','#0ea5e9'],['living','#f59e0b'],['nye','#a855f7'],['transport','#16a34a'],['bag','#94a3b8']];
-var html = '';
-ORDER.forEach(function(k){
-var t = DATA.totals[k];
-var bar = segs.map(function(s){
-var v = t[s[0]] || 0;
-return '<i style="width:' + (v/max*100).toFixed(2) + '%;background:' + s[1] + '" title="' + s[0] + ' ' + v + ' €"></i>';
-}).join('');
-html += '<div class="trow"><div class="top"><span class="n">' + CITY[k].f + ' ' + CITY[k].n + '</span><span>' + eur(t.total) + '</span></div><div class="stk">' + bar + '</div></div>';
-});
-el('totals-stack').innerHTML = html;
-
-var rows = '';
-ORDER.forEach(function(k){
-var t = DATA.totals[k];
-rows += '<tr' + (k===WIN?' class="best"':'') + '><td><b>' + CITY[k].n + '</b></td><td>' + t.flight + '</td><td>' + t.stay + '</td><td>' + t.living + '</td><td>' + t.nye + '</td><td>' + t.transport + '</td><td>' + t.bag + '</td><td><b>' + t.total + '</b></td></tr>';
-});
-el('totals-table').innerHTML = '<h3 style="margin-top:0">Il conto completo, in euro</h3>'
-+ '<div style="overflow-x:auto"><table><tr><th>Città</th><th>Volo</th><th>Hotel</th><th>Vita</th><th>31/12</th><th>Trasporti</th><th>Bagaglio</th><th>Totale</th></tr>' + rows + '</table></div>'
-+ '<p class="lead" style="margin:12px 0 0;font-size:12.5px">Cinque notti, 5 persone. Il volo è il prezzo più basso trovato per quelle date, non la media. Su Varsavia il bagaglio è a zero perché la tariffa Lufthansa include 23 kg.</p>';
-})();
-
-/* VITA IN CITTA */
-(function(){
-var max = 0;
-ORDER.forEach(function(k){ max = Math.max(max, DATA.living[k].dayBudget); });
-var rows = '';
-ORDER.forEach(function(k){
-var l = DATA.living[k];
-rows += '<tr><td><b>' + l.city + '</b></td><td>' + l.dinnerPP[0] + '-' + l.dinnerPP[1] + ' €</td><td>' + l.beer.toFixed(2).replace('.',',') + ' €</td><td>' + l.coffee.toFixed(2).replace('.',',') + ' €</td><td>' + l.taxi5km.toFixed(2).replace('.',',') + ' €</td><td>' + l.taxiAirport.toFixed(0) + ' €</td><td>' + l.pass72.toFixed(2).replace('.',',') + ' €</td><td><b>' + l.dayBudget + ' €</b></td></tr>';
-});
-el('living-table').innerHTML = '<h3 style="margin-top:0">Quanto costa un giorno</h3>'
-+ '<div style="overflow-x:auto"><table><tr><th>Città</th><th>Cena a testa</th><th>Birra</th><th>Caffè</th><th>Taxi 5 km</th><th>Taxi aeroporto</th><th>Pass 72h</th><th>Budget/giorno</th></tr>' + rows + '</table></div>'
-+ '<p class="lead" style="margin:12px 0 0;font-size:12.5px">Taxi aeroporto: Berlino è la più cara (60 €), Varsavia la più economica (11 € con Bolt o treno S2/S3 a 1 €).</p>';
-
-var bars = '';
-ORDER.forEach(function(k){
-var l = DATA.living[k], pct = l.dayBudget/max*100;
-bars += '<div class="trow"><div class="top"><span class="n">' + l.city + '</span><span>' + l.dayBudget + ' €</span></div><div class="bar"><span style="width:' + pct.toFixed(1) + '%"></span></div></div>';
-});
-el('living-bars').innerHTML = bars;
-})();
-
-/* CAPODANNO */
-(function(){
-var tabs = '', html = '';
-ORDER.forEach(function(k,i){
-tabs += '<button class="tab' + (i===0?' active':'') + '" data-nye="' + k + '">' + CITY[k].f + ' ' + CITY[k].n + '</button>';
-});
-el('nye-tabs').innerHTML = tabs;
-
-function panel(k){
-var n = DATA.nye[k];
-var out = '<h3 style="margin-top:0">' + CITY[k].f + ' ' + n.city + ' — ' + n.combo + '</h3>';
-out += '<p class="lead" style="margin-bottom:14px">' + n.note + '</p>';
-n.items.forEach(function(it){
-var badge = it.b === 'in' ? '<span class="badge">in budget</span>' : '<span class="badge out">fuori budget</span>';
-out += '<div class="nye-row"><div><div class="nm"><a href="' + it.u + '" target="_blank" rel="noopener">' + it.n + '</a> <span class="badge dir">' + it.k + '</span></div>'
-+ '<div class="ds">' + it.d + '</div></div>'
-+ '<div class="pr"><div class="v">' + it.p + '</div>' + badge + '</div></div>';
-});
-out += '<div class="nye-total"><span>Serata tipo: ' + n.combo + '</span><b>' + eur(n.tot) + ' a testa</b></div>';
-return out;
-}
-el('nye-panel').innerHTML = panel(ORDER[0]);
-document.querySelectorAll('[data-nye]').forEach(function(b){
-b.addEventListener('click', function(){
-document.querySelectorAll('[data-nye]').forEach(function(x){ x.classList.remove('active'); });
-b.classList.add('active');
-el('nye-panel').innerHTML = panel(b.getAttribute('data-nye'));
-});
-});
-})();
-
-/* VOLI */
-(function(){
-var cur = DATA.dates[0].k;
-var chips = DATA.dates.map(function(d){
-return '<button class="chip' + (d.k===cur?' active':'') + '" data-d="' + d.k + '">' + d.l + ' · ' + d.s + '</button>';
-}).join('');
-el('date-chips').innerHTML = chips;
-
-function cards(key){
-var html = '';
-ORDER.forEach(function(c){
-var list = DATA.flights[c + '|' + key] || [];
-if(!list.length){ return; }
-list = list.slice().sort(function(a,b){return a.pp-b.pp;});
-var best = list[0];
-var opts = list.slice(0,2).map(function(f){
-var direct = f.stops === 0;
-var bag = (f.bag && f.bag.indexOf('1 bag') > -1) ? '<span class="badge">23 kg incluso</span>' : '';
-var o = '<div class="hotel"><div><div class="n">' + f.airline + '</div><div class="a">' + hh(f.outDep) + ' → ' + hh(f.outArr) + (dd(f.outArr)!==dd(f.outDep) ? ' (+1)' : '') + ' · ritorno ' + hh(f.retDep) + ' → ' + hh(f.retArr) + '</div><div class="a">' + (direct ? '<span class="badge">diretto</span>' : '<span class="badge stop">1 scalo</span>') + ' ' + bag + '</div></div><div class="p">' + eur(f.pp) + '<small>a testa</small></div></div>';
-return o;
-}).join('');
-html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">' + CITY[c].f + ' ' + CITY[c].n + '</h3><div style="font-size:22px;font-weight:800">' + eur(best.pp) + '</div></div>'
-+ '<div class="muted" style="font-size:12.5px;margin-bottom:8px">' + (best.stops===0 ? 'diretto' : 'con scalo') + ' · ' + best.airline + '</div>' + opts + '</div>';
-});
-el('flight-cards').innerHTML = html;
-}
-cards(cur);
-document.querySelectorAll('[data-d]').forEach(function(b){
-b.addEventListener('click', function(){
-document.querySelectorAll('[data-d]').forEach(function(x){ x.classList.remove('active'); });
-b.classList.add('active');
-cards(b.getAttribute('data-d'));
-});
-});
-})();
-
-/* GIORNATA TIPO */
-(function(){
-function avgDrink(c){ return (c.cocktail*2 + c.beer)/3; }
-function render(){
-var dn = +el('drinks').value, nn = +el('nights').value;
-el('dv').textContent = dn; el('nv').textContent = nn;
-var rows = Object.keys(DATA.daily).map(function(k){
-var c = DATA.daily[k], t = DATA.totals[k];
-var fixed = c.lunch + c.dinner + c.coffee + c.transport;
-var week = fixed*5 + dn*avgDrink(c)*nn;
-var day = week/5;
-var tot = t.flight + t.stay + week + t.nye + t.transport + t.bag;
-return {k:k, c:c, day:day, week:week, tot:tot, drink:avgDrink(c)};
-}).sort(function(a,b){return a.tot-b.tot;});
-var h = '<div style="overflow-x:auto"><table><tr><th>Città</th><th>Pranzo</th><th>Cena</th><th>Drink</th><th>Giorno</th><th>5 giorni</th><th>Viaggio intero</th></tr>';
-rows.forEach(function(r, i){
-h += '<tr' + (i===0?' class="best"':'') + '><td><b>' + CITY[r.k].n + '</b></td><td>' + r.c.lunch + ' €</td><td>' + r.c.dinner + ' €</td><td>' + dn + ' × ' + r.drink.toFixed(1).replace('.',',') + ' €</td><td><b>' + Math.round(r.day) + ' €</b></td><td>' + Math.round(r.day*5) + ' €</td><td><b>' + Math.round(r.tot) + ' €</b></td></tr>';
-});
-h += '</table></div><p class="lead" style="margin:12px 0 0;font-size:12.5px">La colonna Drink è la media di due cocktail e una birra. Il viaggio intero include volo, hotel, 5 giornate, la sera del 31, i trasferimenti e il bagaglio.</p>';
-el('day-table').innerHTML = h;
-}
-el('drinks').addEventListener('input', render);
-el('nights').addEventListener('input', render);
-render();
-})();
-
-/* HOTEL + MAPPA */
-(function(){
-var map = L.map('map', {scrollWheelZoom:false}).setView([50.06,17.5], 4);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
-var layer = L.layerGroup().addTo(map);
-var cur = 'WAW';
-
-var tabs = Object.keys(CITY).map(function(k){
-return '<button class="tab' + (k===cur?' active':'') + '" data-city="' + k + '">' + CITY[k].f + ' ' + CITY[k].n + '</button>';
-}).join('');
-el('city-tabs').innerHTML = tabs;
-
-function draw(k){
-layer.clearLayers();
-var pts = [];
-(DATA.zones[k]||[]).forEach(function(z){
-L.circleMarker([z.lat,z.lng], {radius:8, color:'#f59e0b', weight:2, fillColor:'#fde68a', fillOpacity:.95})
-.bindTooltip(z.n, {permanent:true, direction:'right', className:'zonelabel', offset:[10,0]}).addTo(layer);
-pts.push([z.lat,z.lng]);
-});
-DATA.hotels[k].forEach(function(h){
-var m = L.circleMarker([h.lat,h.lng], {radius:7, color:'#fff', weight:2, fillColor:'#2563eb', fillOpacity:.95})
-.bindPopup('<b>' + h.name + '</b><br>' + eur(h.pp) + ' a testa · ' + h.rating + '/10<br>' + h.walk + ' min a piedi dal centro<br><a href="' + h.url + '" target="_blank" rel="noopener">Apri su Booking</a>');
-m.addTo(layer); pts.push([h.lat,h.lng]);
-});
-if(pts.length){ map.fitBounds(L.latLngBounds(pts).pad(0.25)); }
-
-var list = DATA.hotels[k].map(function(h){
-return '<div class="hotel"><div><div class="n"><a href="' + h.url + '" target="_blank" rel="noopener">' + h.name + '</a></div>'
-+ '<div class="a">' + h.addr + '</div>'
-+ '<div class="a">' + h.walk + ' min a piedi · ' + (h.rating ? h.rating + '/10 (' + h.reviews + ')' : 'senza voto') + ' · ' + h.type + '</div></div>'
-+ '<div class="p">' + eur(h.pp) + '<small>a testa · 5 notti</small></div></div>';
-}).join('');
-var cheapest = DATA.hotels[k][0];
-el('hotel-list').innerHTML = '<h3 style="margin-top:0">' + CITY[k].n + ' · ' + DATA.hotels[k].length + ' strutture</h3>'
-+ '<p class="lead" style="font-size:12.5px;margin-bottom:8px">Prezzi per persona su 5 notti, camera condivisa. Il più economico è ' + cheapest.name + ' a ' + eur(cheapest.pp) + '.</p>' + list;
-}
-draw(cur);
-
-document.querySelectorAll('[data-city]').forEach(function(b){
-b.addEventListener('click', function(){
-document.querySelectorAll('[data-city]').forEach(function(x){ x.classList.remove('active'); });
-b.classList.add('active');
-draw(b.getAttribute('data-city'));
-});
-});
-setTimeout(function(){ map.invalidateSize(); }, 400);
-})();
-
-</script>
+</div>
 </body>
 </html>
