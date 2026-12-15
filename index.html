@@ -6,13 +6,13 @@
 <title>Capodanno 2026/27 · Budapest o Cracovia · 30/12 → 3/1</title>
 <meta name="description" content="Cinque persone, quattro notti, una sola combinazione di date: voli, alloggi e costi reali per decidere tra Budapest e Cracovia.">
 <meta property="og:title" content="Capodanno 2026/27 · Budapest o Cracovia">
-<meta property="og:description" content="Voli, dieci alloggi per città, indici di costo e tour: chi vince sulle date 30/12 → 3/1.">
+<meta property="og:description" content="Budapest, Cracovia e Praga sulle date 30/12 → 3/1: voli, dieci alloggi per città, indici di costo, taxi e tour.">
 <meta property="og:image" content="https://eipisti.github.io/capodanno-2026-27/img/bud-parliament.jpg">
 <meta property="og:type" content="website">
 <style>
 :root{
  --ink:#0d1220;--muted:#5f6b7f;--line:#e6eaf1;--bg:#f7f8fa;--card:#fff;
- --bud:#1f6feb;--krk:#c2410c;--gold:#f0b429;--deep:#0b1224;
+ --bud:#1f6feb;--krk:#c2410c;--prg:#6d28d9;--gold:#f0b429;--deep:#0b1224;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -78,15 +78,18 @@ h2 .num{display:block;font-size:12px;letter-spacing:.18em;text-transform:upperca
 .idx{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .idx table{width:100%;border-collapse:collapse;font-size:14.5px}
 .idx th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:600}
-.idx th.b{color:var(--bud)}.idx th.k{color:var(--krk)}
+.idx th.b{color:var(--bud)}.idx th.k{color:var(--krk)}.idx th.p{color:var(--prg)}
 .idx td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
 .idx tr:last-child td{border-bottom:none}
-.idx-label{font-weight:600;width:26%}
-.idx-cell{width:37%}
+.idx-label{font-weight:600;width:22%}
+.idx-cell{width:26%}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.trio{grid-template-columns:1fr}}
 .barrow{height:9px;background:#f0f3f8;border-radius:99px;overflow:hidden;margin-bottom:5px}
 .bar{display:block;height:100%;border-radius:99px}
 .bar.bud{background:linear-gradient(90deg,#6ea8f7,#1f6feb)}
 .bar.krk{background:linear-gradient(90deg,#f0a17a,#c2410c)}
+.bar.prg{background:linear-gradient(90deg,#a78bfa,#6d28d9)}
 .bar.win{box-shadow:0 0 0 1px rgba(0,0,0,.05);opacity:1}
 .bar:not(.win){opacity:.55}
 .idx-val{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -104,7 +107,7 @@ h2 .num{display:block;font-size:12px;letter-spacing:.18em;text-transform:upperca
 .cityhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .cityhead h3{font-size:19px;margin:0;letter-spacing:-.01em}
 .dot{width:9px;height:9px;border-radius:99px}
-.dot.b{background:var(--bud)}.dot.k{background:var(--krk)}
+.dot.b{background:var(--bud)}.dot.k{background:var(--krk)}.dot.p{background:var(--prg)}
 .stays{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .stay{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .stay-img{aspect-ratio:4/3;overflow:hidden;background:#eef2f8}
@@ -155,12 +158,12 @@ footer a{text-decoration:underline}
  <img class="bg" src="img/bud-parliament.jpg" alt="Il Parlamento di Budapest sul Danubio">
  <div class="hero-in"><div class="wrap">
   <span class="eyebrow">Capodanno 2026 / 27 · 5 persone · Malpensa e Orio al Serio</span>
-  <h1>Budapest o Cracovia, 30 dicembre → 3 gennaio</h1>
-  <p class="lead">Quattro notti, una sola combinazione di date, cinque persone. Voli e alloggi verificati il 15 dicembre: qui c'è solo quello che serve per decidere.</p>
+  <h1>Cracovia, Praga o Budapest: 30 dicembre → 3 gennaio</h1>
+  <p class="lead">Quattro notti, una sola combinazione di date, cinque persone. Tre città, dieci alloggi ciascuna, voli e taxi verificati il 15 dicembre.</p>
   <div class="hero-stats">
    <div class="pill"><span>Cracovia, a testa</span><b>480 €</b></div>
+   <div class="pill"><span>Praga, a testa</span><b>662 €</b></div>
    <div class="pill"><span>Budapest, a testa</span><b>701 €</b></div>
-   <div class="pill"><span>Differenza</span><b>221 €</b></div>
   </div>
  </div></div>
 </div>
@@ -169,6 +172,7 @@ footer a{text-decoration:underline}
  <a href="#verdetto">Verdetto</a>
  <a href="#voli">Voli</a>
  <a href="#costi">Costi giornalieri</a>
+ <a href="#taxi">Taxi e app</a>
  <a href="#alloggi">Alloggi</a>
  <a href="#tour">Cosa fare</a>
  <a href="#zone">Zone</a>
@@ -177,9 +181,9 @@ footer a{text-decoration:underline}
 <div class="wrap">
 
 <section id="verdetto">
- <h2><span class="num">01 · Il verdetto</span>Vince Cracovia, col diretto da Orio</h2>
+ <h2><span class="num">01 · Il verdetto</span>Vince Cracovia, Praga insegue</h2>
  <p class="sub">Totale a testa: volo, quattro notti in appartamento e quattro giornate di vita (caffè, pranzo, cena, due birre, trasporti).</p>
- <div class="duel">
+ <div class="trio">
   <div class="dcard win">
    <span class="badge">Consigliata</span>
    <div class="flag">Cracovia</div>
@@ -187,26 +191,35 @@ footer a{text-decoration:underline}
    <div class="big">480 €<small> /persona</small></div>
    <ul>
     <li><span>Volo Ryanair da Orio</span><span>172 €</span></li>
-    <li><span>Appartamento (loft Kazimierz, 4 notti)</span><span>164 €</span></li>
+    <li><span>Appartamento (loft Kazimierz)</span><span>164 €</span></li>
     <li><span>Vita, 4 giorni</span><span>144 €</span></li>
-    <li><span>Cocktail</span><span>7–12 €</span></li>
-    <li><span>Pass trasporti 72h</span><span>11,50–12,50 €</span></li>
+    <li><span>Taxi dall'aeroporto</span><span>12–17 €</span></li>
+   </ul>
+  </div>
+  <div class="dcard">
+   <div class="flag">Praga</div>
+   <h3>La più bella, la più cara da dormirci</h3>
+   <div class="big">662 €<small> /persona</small></div>
+   <ul>
+    <li><span>Volo easyJet da Malpensa</span><span>252 €</span></li>
+    <li><span>Appartamento (Praga 8)</span><span>262 €</span></li>
+    <li><span>Vita, 4 giorni</span><span>148 €</span></li>
+    <li><span>Taxi dall'aeroporto</span><span>22–30 €</span></li>
    </ul>
   </div>
   <div class="dcard">
    <div class="flag">Budapest</div>
-   <h3>Comoda, ma 220 € in più</h3>
+   <h3>Comoda, ma la più cara</h3>
    <div class="big">701 €<small> /persona</small></div>
    <ul>
     <li><span>Volo Wizz da Malpensa</span><span>190 €</span></li>
-    <li><span>Appartamento (Little Americas, 4 notti)</span><span>343 €</span></li>
+    <li><span>Appartamento (Little Americas)</span><span>343 €</span></li>
     <li><span>Vita, 4 giorni</span><span>168 €</span></li>
-    <li><span>Cocktail</span><span>6,50–10,40 €</span></li>
-    <li><span>Pass trasporti 72h</span><span>14,40 €</span></li>
+    <li><span>Taxi dall'aeroporto</span><span>37–42 €</span></li>
    </ul>
   </div>
  </div>
- <p class="sub" style="margin-top:16px">La differenza sta tutta nel volo: 172 € contro 190 € a testa, mentre l'appartamento polacco costa 179 € in meno a persona. Cracovia pesa <strong>221 € in meno a testa, 1.105 € in cinque</strong>. Il prezzo della comodità è l'orario: si atterra a mezzanotte passata e si riparte alle 22:45 del 3, mentre Budapest permette di essere in centro alle 8 del mattino.</p>
+ <p class="sub" style="margin-top:16px">A testa: <strong>Cracovia 480, Praga 662, Budapest 701</strong>. Praga paga 80 € di volo in più di Cracovia e 98 € di casa, ma su Budapest recupera perché dormirci costa 81 € meno. Cracovia vince perché il diretto da Orio costa 172 € e la casa 164: nessuna delle tre batte quel binomio.</p>
 </section>
 
 <section id="voli">
@@ -227,58 +240,111 @@ footer a{text-decoration:underline}
    <div class="frow"><span class="when">In 5</span><span class="t">949,90 € · Wizz Air</span><span class="tag">Basic</span></div>
    <div class="frow"><span class="when">Alt.</span><span class="t">Ryanair da Orio, 18:20 → 19:55, 91 € + 111 € al ritorno</span><span class="tag">diretto</span></div>
   </div>
+  <div class="flight">
+   <header><b>Praga · Malpensa</b><span class="price">252 €<small> a testa</small></span></header>
+   <div class="frow"><span class="when">Andata</span><span class="t">30/12 · 06:10 → 07:45</span><span class="tag">diretto</span></div>
+   <div class="frow"><span class="when">Ritorno</span><span class="t">03/01 · 09:15 → 10:45</span><span class="tag">diretto</span></div>
+   <div class="frow"><span class="when">In 5</span><span class="t">1.259,90 € · easyJet</span><span class="tag">Light</span></div>
+   <div class="frow"><span class="when">Alt.</span><span class="t">Ryanair da Orio, 241 € ma 22:05 → 23:50 e ritorno alle 22:45</span><span class="tag">diretto</span></div>
+  </div>
  </div>
  <p class="sub" style="margin-top:14px">Su Budapest il ritorno all'alba significa essere in aeroporto alle 6:30. Su Cracovia il rientro low cost atterra a Orio all'1:35 del 4: chi ha la macchina a Bergamo è a casa in mezz'ora, gli altri devono mettere in conto un taxi o dormire in zona.</p>
 </section>
 
 <section id="costi">
- <h2><span class="num">03 · Costi giornalieri</span>Dove una costa più dell'altra, voce per voce</h2>
- <p class="sub">Prezzi 2026 per persona. Barra più corta = più economico. I trasporti sono le tariffe ufficiali BKK e ZTP, il resto listini locali di dicembre.</p>
+ <h2><span class="num">03 · Costi giornalieri</span>Tre città, voce per voce</h2>
+ <p class="sub">Prezzi 2026 per persona. Barra più corta = più economico, e in verde la migliore della riga. Trasporti alle tariffe ufficiali BKK, ZTP e PID, il resto listini locali di dicembre.</p>
  <div class="idx">
   <table>
-   <thead><tr><th>Voce</th><th class="b">Budapest</th><th class="k">Cracovia</th></tr></thead>
+   <thead><tr><th>Voce</th><th class="b">Budapest</th><th class="k">Cracovia</th><th class="p">Praga</th></tr></thead>
    <tbody><tr>
    <td class="idx-label">Caffè</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud win" style="width:20%"></span></div><span class="idx-val">3,00–4,25 €</span></td>
-   <td class="idx-cell"><div class="barrow"><span class="bar krk" style="width:21%"></span></div><span class="idx-val">3,00–4,50 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:20%"></span></div><span class="idx-val">3,00–4,25 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk " style="width:21%"></span></div><span class="idx-val">3,00–4,50 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg win" style="width:18%"></span></div><span class="idx-val">2,50–4,00 €</span></td>
   </tr><tr>
    <td class="idx-label">Pranzo</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:51%"></span></div><span class="idx-val">7,25–11 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:51%"></span></div><span class="idx-val">7,25–11 €</span></td>
    <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:39%"></span></div><span class="idx-val">6–8 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg " style="width:49%"></span></div><span class="idx-val">7,80–10 €</span></td>
   </tr><tr>
    <td class="idx-label">Cena</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:97%"></span></div><span class="idx-val">15–20 €</span></td>
-   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:81%"></span></div><span class="idx-val">10–19 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:97%"></span></div><span class="idx-val">15–20 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk " style="width:81%"></span></div><span class="idx-val">10–19 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg win" style="width:78%"></span></div><span class="idx-val">12–16 €</span></td>
   </tr><tr>
    <td class="idx-label">Birra 0,5</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:24%"></span></div><span class="idx-val">3,25–5,50 €</span></td>
-   <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:22%"></span></div><span class="idx-val">3–5 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:24%"></span></div><span class="idx-val">3,25–5,50 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk " style="width:22%"></span></div><span class="idx-val">3–5 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg win" style="width:15%"></span></div><span class="idx-val">2,00–3,30 €</span></td>
   </tr><tr>
    <td class="idx-label">Cocktail</td>
    <td class="idx-cell"><div class="barrow"><span class="bar bud win" style="width:47%"></span></div><span class="idx-val">6,50–10,40 €</span></td>
-   <td class="idx-cell"><div class="barrow"><span class="bar krk" style="width:53%"></span></div><span class="idx-val">7–12 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar krk " style="width:53%"></span></div><span class="idx-val">7–12 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg " style="width:56%"></span></div><span class="idx-val">8–12 €</span></td>
   </tr><tr>
    <td class="idx-label">Pass 72h</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:80%"></span></div><span class="idx-val">14,40 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:80%"></span></div><span class="idx-val">14,40 €</span></td>
    <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:67%"></span></div><span class="idx-val">11,50–12,50 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg " style="width:76%"></span></div><span class="idx-val">13,60 €</span></td>
   </tr><tr>
-   <td class="idx-label">Aeroporto</td>
-   <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:35%"></span></div><span class="idx-val">6,25 €</span></td>
+   <td class="idx-label">Aeroporto (mezzi)</td>
+   <td class="idx-cell"><div class="barrow"><span class="bar bud " style="width:35%"></span></div><span class="idx-val">6,25 €</span></td>
    <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:26%"></span></div><span class="idx-val">4,60 €</span></td>
+   <td class="idx-cell"><div class="barrow"><span class="bar prg " style="width:28%"></span></div><span class="idx-val">2,00–8,00 €</span></td>
   </tr></tbody>
   </table>
  </div>
  <div class="daytot">
-  <div class="tot"><div class="k">Budapest · giornata</div><div class="v">42 €</div><div class="n">caffè, pranzo, cena, due birre, trasporti</div></div>
-  <div class="tot"><div class="k">Budapest · con serata</div><div class="v">59 €</div><div class="n">due cocktail in più</div></div>
-  <div class="tot"><div class="k">Cracovia · giornata</div><div class="v">36 €</div><div class="n">stesse voci, menù da bar mleczny</div></div>
+  <div class="tot"><div class="k">Cracovia · giornata</div><div class="v">36 €</div><div class="n">caffè, pranzo, cena, due birre, trasporti</div></div>
   <div class="tot"><div class="k">Cracovia · con serata</div><div class="v">55 €</div><div class="n">due cocktail in più</div></div>
+  <div class="tot"><div class="k">Praga · giornata</div><div class="v">37 €</div><div class="n">birra e caffè più cari, cena simile</div></div>
+  <div class="tot"><div class="k">Praga · con serata</div><div class="v">57 €</div><div class="n">due cocktail in più</div></div>
+  <div class="tot"><div class="k">Budapest · giornata</div><div class="v">42 €</div><div class="n">cena e cocktail i più cari</div></div>
+  <div class="tot"><div class="k">Budapest · con serata</div><div class="v">59 €</div><div class="n">due cocktail in più</div></div>
  </div>
- <p class="sub" style="margin-top:14px">Il dettaglio che sorprende: i cocktail in Polonia costano <em>più</em> che a Budapest, quindi la sera il divario si chiude quasi del tutto. Il risparmio polacco sta nel mangiare, non nel bere.</p>
+ <p class="sub" style="margin-top:14px">Praga sembra a buon mercato per la birra (2–3,30 €, la più economica delle tre) ma recupera tutto su caffè e cena: un cappuccino a 3,30 € contro 3,00 di Budapest. Cracovia resta la più leggera a tavola, e i cocktail più cari sono proprio in Polonia: la sera il divario si chiude.</p>
+</section>
+
+<section id="taxi">
+ <h2><span class="num">04 · Taxi e app</span>Auto con conducente, prezzi veri</h2>
+ <p class="sub">Corse per la vettura intera, non a testa: una corsa di 3–5 km in centro e il tragitto aeroporto–centro. Prezzi medi 2026, ora di punta esclusa.</p>
+ <div class="idx">
+  <table>
+   <thead><tr><th>Voce</th><th class="b">Budapest</th><th class="k">Cracovia</th><th class="p">Praga</th></tr></thead>
+   <tbody>
+    <tr><td class="idx-label">Corsa in centro</td>
+     <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:53%"></span></div><span class="idx-val">8–9 €</span></td>
+     <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:35%"></span></div><span class="idx-val">3,50–9 €</span></td>
+     <td class="idx-cell"><div class="barrow"><span class="bar prg" style="width:36%"></span></div><span class="idx-val">5–8 €</span></td></tr>
+    <tr><td class="idx-label">Aeroporto → centro</td>
+     <td class="idx-cell"><div class="barrow"><span class="bar bud" style="width:100%"></span></div><span class="idx-val">37–42 €</span></td>
+     <td class="idx-cell"><div class="barrow"><span class="bar krk win" style="width:37%"></span></div><span class="idx-val">12–17 €</span></td>
+     <td class="idx-cell"><div class="barrow"><span class="bar prg" style="width:65%"></span></div><span class="idx-val">22–30 €</span></td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="trio">
+  <div class="dcard">
+   <div class="flag">Budapest</div>
+   <h3>Bolt e Uber, stesso prezzo</h3>
+   <p class="sub" style="margin:8px 0 0">Tariffa comunale identica per tutti: 1.300 fiorini di scatto, 520 al chilometro, nessun supplemento notturno. Uber è tornato nel 2024 e smista auto bianche con licenza. Dall'aeroporto lo scatto sale a 2.100 e la corsa sta su 13.500–15.500 fiorini.</p>
+  </div>
+  <div class="dcard">
+   <div class="flag">Cracovia</div>
+   <h3>Bolt e Uber, i più economici</h3>
+   <p class="sub" style="margin:8px 0 0">Prezzo mostrato in app prima di salire, quindi niente trattative. Centro 15–40 zł, aeroporto 35–70 zł. Il taxi ufficiale dell'aeroporto ha un forfait a fasce da 49 a 189 zł: comodo, ma più caro delle app sulla tratta breve.</p>
+  </div>
+  <div class="dcard">
+   <div class="flag">Praga</div>
+   <h3>Bolt batte Uber</h3>
+   <p class="sub" style="margin:8px 0 0">Bolt costa il 15–25% in meno di Uber a parità di percorso: centro 120–200 corone, aeroporto 550–750 contro 650–850. Da ottobre 2026 i taxi fermati per strada non hanno più tariffa massima, quindi conviene sempre l'app.</p>
+  </div>
+ </div>
 </section>
 
 <section id="alloggi">
- <h2><span class="num">04 · Alloggi</span>Dieci posti per città, quattro notti, cinque ospiti</h2>
+ <h2><span class="num">05 · Alloggi</span>Dieci posti per città, quattro notti, cinque ospiti</h2>
  <p class="sub">Booking e Airbnb, una sola unità per tutto il gruppo, 30/12 → 3/1. Prezzo a testa calcolato sul totale diviso cinque.</p>
 
  <div class="cityblock">
@@ -362,10 +428,44 @@ footer a{text-decoration:underline}
    <tbody><tr><td>1</td><td><a href="https://it.airbnb.com/rooms/1305673485798019870" target="_blank" rel="noopener">Moderno loft Kazimierz</a></td><td>Kazimierz</td><td>4,69<span class="muted"> (165)</span></td><td class="num">819 €</td><td class="num strong">164 €</td></tr><tr><td>2</td><td><a href="https://it.airbnb.com/rooms/1825997258827228701" target="_blank" rel="noopener">CracWoW KR10</a></td><td>Kazimierz</td><td>—<span class="muted"> (—)</span></td><td class="num">896 €</td><td class="num strong">179 €</td></tr><tr><td>3</td><td><a href="https://it.airbnb.com/rooms/1781452494995589588" target="_blank" rel="noopener">Ampio loft 2 camere</a></td><td>Kazimierz</td><td>—<span class="muted"> (—)</span></td><td class="num">905 €</td><td class="num strong">181 €</td></tr><tr><td>4</td><td><a href="https://it.airbnb.com/rooms/610714732130345833" target="_blank" rel="noopener">Soppalco Kazimierz</a></td><td>Kazimierz</td><td>4,75<span class="muted"> (79)</span></td><td class="num">934 €</td><td class="num strong">187 €</td></tr><tr><td>5</td><td><a href="https://www.booking.com/hotel/pl/1-br-apartment-for-5-slawkowska-6.it.html" target="_blank" rel="noopener">Elysia Suite</a></td><td>Stare Miasto</td><td>9,4<span class="muted"> (5)</span></td><td class="num">942 €</td><td class="num strong">188 €</td></tr><tr><td>6</td><td><a href="https://it.airbnb.com/rooms/871783436831386556" target="_blank" rel="noopener">CracWoW San Sebastiano</a></td><td>Stare Miasto</td><td>4,55<span class="muted"> (29)</span></td><td class="num">1003 €</td><td class="num strong">201 €</td></tr><tr><td>7</td><td><a href="https://www.booking.com/hotel/pl/city-center-party-apartment-sz21.it.html" target="_blank" rel="noopener">Urban Nest Szewska 21</a></td><td>Stare Miasto</td><td>7,6<span class="muted"> (145)</span></td><td class="num">1076 €</td><td class="num strong">215 €</td></tr><tr><td>8</td><td><a href="https://it.airbnb.com/rooms/1391812237403975754" target="_blank" rel="noopener">Secret Garden</a></td><td>Kleparz</td><td>4,76<span class="muted"> (66)</span></td><td class="num">1086 €</td><td class="num strong">217 €</td></tr><tr><td>9</td><td><a href="https://www.booking.com/hotel/pl/florianskaapartmenthouse.it.html" target="_blank" rel="noopener">P&J Floriańska</a></td><td>Stare Miasto</td><td>8,1<span class="muted"> (4.290)</span></td><td class="num">1288 €</td><td class="num strong">258 €</td></tr><tr><td>10</td><td><a href="https://it.airbnb.com/rooms/32483274" target="_blank" rel="noopener">22/5A quartiere ebraico</a></td><td>Kazimierz</td><td>4,94<span class="muted"> (362)</span></td><td class="num">1311 €</td><td class="num strong">262 €</td></tr></tbody>
   </table>
  </div>
+  <div class="cityhead"><span class="dot p"></span><h3>Praga</h3><span class="muted">da 262 € a testa</span></div>
+  <div class="stays">
+<div class="stay">
+  <div class="stay-img"><img src="img/prg1.jpg" alt="Appartamento con giardino Praga A1" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Praga 8 · Karlín</div>
+    <h4><a href="https://it.airbnb.com/rooms/23537049" target="_blank" rel="noopener">Giardino Praga A1</a></h4>
+    <div class="stay-meta">Airbnb · 277 recensioni · 8 posti</div>
+    <div class="stay-price"><strong>262 €</strong><span>a testa</span><em>1312 € in 5</em></div>
+  </div>
+</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/prg4.jpg" alt="Praga Centro 2+1 camere" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Praga 1 · centro</div>
+    <h4><a href="https://it.airbnb.com/rooms/679276" target="_blank" rel="noopener">Praga Centro 2+1</a></h4>
+    <div class="stay-meta">Airbnb · 97 recensioni · 5 posti</div>
+    <div class="stay-price"><strong>283 €</strong><span>a testa</span><em>1415 € in 5</em></div>
+  </div>
+</div>
+<div class="stay">
+  <div class="stay-img"><img src="img/prg6.jpg" alt="Dwellfort lusso Praga 3" loading="lazy"></div>
+  <div class="stay-body">
+    <div class="stay-zone">Praga 3 · Vinohrady</div>
+    <h4><a href="https://it.airbnb.com/rooms/1199870238568928972" target="_blank" rel="noopener">Dwellfort lusso</a></h4>
+    <div class="stay-meta">Airbnb · 229 recensioni · 5 posti</div>
+    <div class="stay-price"><strong>290 €</strong><span>a testa</span><em>1449 € in 5</em></div>
+  </div>
+</div>
+  </div>
+  <table class="list">
+   <thead><tr><th>#</th><th>Alloggio</th><th>Zona</th><th>Voto</th><th class="num">4 notti</th><th class="num">a testa</th></tr></thead>
+   <tbody><tr><td>1</td><td><a href="https://it.airbnb.com/rooms/23537049" target="_blank" rel="noopener">APPARTAMENTO con giardino soleggiato Praga A1</a></td><td>Praga 8</td><td>4,72<span class="muted"> (277)</span></td><td class="num">1312 €</td><td class="num strong">262 €</td></tr><tr><td>2</td><td><a href="https://it.airbnb.com/rooms/23535339" target="_blank" rel="noopener">APPARTAMENTO con giardino soleggiato Praga B4</a></td><td>Praga 8</td><td>4,79<span class="muted"> (323)</span></td><td class="num">1327 €</td><td class="num strong">265 €</td></tr><tr><td>3</td><td><a href="https://it.airbnb.com/rooms/1790462776951456628" target="_blank" rel="noopener">3 camere per 5 ospiti a Letňany</a></td><td>Praga 18</td><td>5,0<span class="muted"> (2)</span></td><td class="num">1354 €</td><td class="num strong">271 €</td></tr><tr><td>4</td><td><a href="https://it.airbnb.com/rooms/679276" target="_blank" rel="noopener">Praga Centro, appartamento 2+1 camere</a></td><td>Praga 1</td><td>4,88<span class="muted"> (97)</span></td><td class="num">1415 €</td><td class="num strong">283 €</td></tr><tr><td>5</td><td><a href="https://it.airbnb.com/rooms/851990421821927498" target="_blank" rel="noopener">Self Check-in Dandelion Apartment</a></td><td>Praga 1</td><td>4,58<span class="muted"> (33)</span></td><td class="num">1443 €</td><td class="num strong">289 €</td></tr><tr><td>6</td><td><a href="https://it.airbnb.com/rooms/1199870238568928972" target="_blank" rel="noopener">Dwellfort · lusso in zona favolosa</a></td><td>Praga 3</td><td>4,92<span class="muted"> (229)</span></td><td class="num">1449 €</td><td class="num strong">290 €</td></tr><tr><td>7</td><td><a href="https://it.airbnb.com/rooms/1199809322964203022" target="_blank" rel="noopener">Dwellfort · lusso in quartiere vivace</a></td><td>Praga 3</td><td>4,93<span class="muted"> (637)</span></td><td class="num">1508 €</td><td class="num strong">302 €</td></tr><tr><td>8</td><td><a href="https://it.airbnb.com/rooms/1240587012643808128" target="_blank" rel="noopener">Cozy Atmos Apartments</a></td><td>Praga 3</td><td>4,76<span class="muted"> (45)</span></td><td class="num">1520 €</td><td class="num strong">304 €</td></tr><tr><td>9</td><td><a href="https://it.airbnb.com/rooms/584105689332223505" target="_blank" rel="noopener">Dwellfort · lusso con balcone e vista</a></td><td>Praga 3</td><td>4,88<span class="muted"> (401)</span></td><td class="num">1535 €</td><td class="num strong">307 €</td></tr><tr><td>10</td><td><a href="https://it.airbnb.com/rooms/1726795019545395862" target="_blank" rel="noopener">TurnKey · Loft Balbinova</a></td><td>Praga 2</td><td>4,71<span class="muted"> (14)</span></td><td class="num">1605 €</td><td class="num strong">321 €</td></tr></tbody>
+  </table>
 </section>
 
 <section id="tour">
- <h2><span class="num">05 · Cosa fare</span>Tour e serate già prenotabili</h2>
+ <h2><span class="num">06 · Cosa fare</span>Tour e serate già prenotabili</h2>
  <p class="sub">Niente programmi rigidi: queste sono le cose che a Capodanno si esauriscono prima, quindi vale la pena guardarle adesso. Prezzi indicativi GetYourGuide, cambiano con le date.</p>
  <div class="tours">
   <a class="tour" href="https://www.getyourguide.com/budapest-l29/new-year-s-activities-tc15/" target="_blank" rel="noopener">
@@ -408,7 +508,7 @@ footer a{text-decoration:underline}
 </section>
 
 <section id="zone">
- <h2><span class="num">06 · Zone</span>Dove conviene dormire</h2>
+ <h2><span class="num">07 · Zone</span>Dove conviene dormire</h2>
  <div class="zones">
   <div class="zone-card">
    <h3>Budapest</h3>
@@ -433,7 +533,7 @@ footer a{text-decoration:underline}
 </section>
 
 <footer>
- <strong>Fonti e metodo.</strong> Voli: tariffe del 15 dicembre 2026 per 5 passeggeri, andata 30/12 e ritorno 3/1, lette sui siti delle compagnie — Wizz Air da Malpensa per Budapest, Ryanair da Orio al Serio per Cracovia — al netto del bagaglio da stiva, che su entrambe si paga a parte. Alloggi: <a href="https://www.booking.com" target="_blank" rel="noopener">Booking.com</a> e <a href="https://www.airbnb.it" target="_blank" rel="noopener">Airbnb</a>, 5 ospiti, una unità per il gruppo, prezzi totali del soggiorno come esposti dalle piattaforme. Trasporti: tariffe ufficiali <a href="https://bkk.hu" target="_blank" rel="noopener">BKK</a> (pass 72h 5.750 fiorini, bus 100E 2.500) e <a href="https://ztp.krakow.pl" target="_blank" rel="noopener">ZTP Kraków</a> (pass 72h, treno aeroporto). Cibo e drink: listini locali dicembre 2026, cambio 400 HUF = 1 € e 4,37 PLN = 1 €. Tour: <a href="https://www.getyourguide.com" target="_blank" rel="noopener">GetYourGuide</a>.
+ <strong>Fonti e metodo.</strong> Voli: tariffe del 15 dicembre 2026 per 5 passeggeri, andata 30/12 e ritorno 3/1, lette sui siti delle compagnie — Wizz Air da Malpensa per Budapest, Ryanair da Orio al Serio per Cracovia e easyJet da Malpensa per Praga, più Ryanair da Orio come alternativa — al netto del bagaglio da stiva, che si paga a parte. Alloggi: <a href="https://www.booking.com" target="_blank" rel="noopener">Booking.com</a> e <a href="https://www.airbnb.it" target="_blank" rel="noopener">Airbnb</a>, 5 ospiti, una unità per il gruppo, prezzi totali del soggiorno come esposti dalle piattaforme. Trasporti: tariffe ufficiali <a href="https://bkk.hu" target="_blank" rel="noopener">BKK</a> (pass 72h 5.750 fiorini, bus 100E 2.500) <a href="https://ztp.krakow.pl" target="_blank" rel="noopener">ZTP Kraków</a> (pass 72h, treno aeroporto) e <a href="https://pid.cz" target="_blank" rel="noopener">PID Praga</a> (pass 72h 340 corone). Cibo e drink: listini locali dicembre 2026, cambio 400 HUF = 1 € e 4,37 PLN = 1 €. Tour: <a href="https://www.getyourguide.com" target="_blank" rel="noopener">GetYourGuide</a>.
  <div class="credit">Foto di testa: Parlamento di Budapest (Wikimedia Commons, CC BY-SA) e Piazza del Mercato a Cracovia di notte (Wikimedia Commons). Le foto degli alloggi sono quelle pubblicate su Airbnb dai rispettivi host. I prezzi sotto Capodanno cambiano in fretta: quello che convince va bloccato, meglio con cancellazione gratuita.</div>
 </footer>
 
